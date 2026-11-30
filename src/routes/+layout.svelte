@@ -118,8 +118,14 @@
 					</div>
 				</div>
 
-				<div class="flex h-32 items-center justify-center tracking-wider uppercase lg:text-xl">
-					staatlich anerkannte Einrichtung der Weiterbildung
+				<div class="flex h-32 flex-col items-center justify-center text-center lg:text-xl">
+					<span class="tracking-wider uppercase"
+						>staatlich anerkannte Einrichtung der Weiterbildung</span
+					>
+					<br />
+					<span class="text-sm opacity-60"
+						>Alle Angebote der Tanzimpulse sind für Multiplikatoren und Tanzbegeisterte offen!</span
+					>
 				</div>
 			</div>
 		</div>

@@ -2,16 +2,19 @@
 	import { fade } from 'svelte/transition';
 
 	const carouselPhotos = [
-		'./images/fotogallery25/foto25_01.jpg',
-		'./images/fotogallery25/foto25_02.jpg',
-		'./images/fotogallery25/foto25_03.jpg',
-		'./images/fotogallery25/foto25_04.jpg',
-		'./images/fotogallery25/foto25_05.jpg',
-		'./images/fotogallery25/foto24_04.jpg',
-		'./images/fotogallery25/foto24_05.jpg',
-		'./images/fotogallery25/foto24_06.jpg',
-		'./images/fotogallery25/foto24_08.jpg',
-		'./images/fotogallery25/foto24_10.jpg'
+		'./images/fotogallery26/foto26_01.webp',
+		'./images/fotogallery26/foto26_02.webp',
+		'./images/fotogallery26/foto26_03.webp',
+		'./images/fotogallery26/foto26_04.webp',
+		'./images/fotogallery26/foto26_05.webp',
+		'./images/fotogallery26/foto26_06.webp',
+		'./images/fotogallery26/foto26_07.webp',
+		'./images/fotogallery26/foto26_08.webp',
+		'./images/fotogallery26/foto26_09.webp',
+		'./images/fotogallery26/foto26_10.webp',
+		'./images/fotogallery26/foto26_11.webp',
+		'./images/fotogallery26/foto26_12.webp',
+		'./images/fotogallery26/foto26_13.webp'
 	];
 
 	let index = 0;

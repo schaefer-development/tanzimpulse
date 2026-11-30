@@ -19,10 +19,10 @@
 						<div class="pt-4">
 							<h2 class="ti_headline_blue_light mb-4 text-center">Bettina Bierdümpel</h2>
 							<p>
-								Künstlerische Leitung der TANZIMPULSE. Tanzpädagogin und Diplom-Sozialarbeiterin,
-								langjährige wiss. Mitarbeiterin an der Technischen Hochschule Köln, Fakultät für
-								Angewandte Sozialwissenschaften. Gründungsmitglied der TANZIMPULSE und Leitung des
-								Instituts seit 1994.
+								Leitung der TANZIMPULSE. Tanzpädagogin und Diplom-Sozialarbeiterin, langjährige
+								wiss. Mitarbeiterin an der Technischen Hochschule Köln, Fakultät für Angewandte
+								Sozialwissenschaften. Gründungsmitglied der TANZIMPULSE und Leitung des Instituts
+								seit 1994.
 							</p>
 						</div>
 					</div>
