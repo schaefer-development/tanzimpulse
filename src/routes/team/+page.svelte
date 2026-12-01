@@ -329,10 +329,10 @@
 					<div class="___guest flex flex-col">
 						<h4 class="text-ti_blue_mat mb-2 tracking-wide uppercase">Verena Tarnai</h4>
 						<p>
-							Dipl.-Tanzpädagogin (TI) und Erzieherin. Seit 2012 Selbständig als Tanzpädagogin.
-							Meine Schwerpunkte sind der Kreative Kindertanz und Hip Hop- Funky Jazz für Kinder im
-							Kindergarten- und Grundschulalter. Ich leite eigene Kindertanzkurse, Tanz-AGs und
-							Tanzprojekte. Bei meinen Tanzstunden liegt mir besonders am Herzen, die natürliche
+							Dipl.-Tanzpädagogin (TI) und Erzieherin. Seit 2012 Selbständig als Tanzpädagogin. Ihre
+							Schwerpunkte sind der Kreative Kindertanz und Hip Hop- Funky Jazz für Kinder im
+							Kindergarten- und Grundschulalter. Sie leitet eigene Kindertanzkurse, Tanz-AGs und
+							Tanzprojekte. Bei ihren Tanzstunden liegt ihr besonders am Herzen, die natürliche
 							Bewegungsfreude und Kreativität der Kinder zu fördern und ihr Selbstvertrauen zu
 							stärken.
 						</p>
