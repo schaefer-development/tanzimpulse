@@ -124,7 +124,7 @@
 						<div class="pt-4">
 							<h2 class="ti_headline_blue_light mb-4 text-center">Constanze Moschner</h2>
 							<p>
-								Musikpädagogin, Tanzpädagogin (TI), tätig an der Musikschule der Stadt Leverkusen im
+								Musikpädagogin, Diplom-Tanzpädagogin (TI), tätig an der Musikschule der Stadt Leverkusen im
 								Elementarbereich musikalische und tänzerische Früherziehung sowie Klavier. Die enge
 								Verbindung von Tanz und Musik ist ein Schwerpunkt ihrer Arbeit im kreativen Umgang
 								mit Bewegung. Ihr musikpädagogisches Studium absolvierte sie an der Universität Köln
@@ -160,7 +160,7 @@
 						<div class="pt-4">
 							<h2 class="ti_headline_blue_light mb-4 text-center">Anna von Rédey</h2>
 							<p>
-								Diplom-Tanzpädagogin und Sozialarbeiterin, tätig an der Schnittstelle beider
+								Diplom-Tanzpädagogin (TI) und Sozialarbeiterin, tätig an der Schnittstelle beider
 								Bereiche. Freiberuflich arbeitet sie mehrheitlich mit Kindern jeder Altersklasse,
 								zunehmend aber auch mit Jugendlichen und Erwachsenen in eigener Projektgestaltung.
 								Ihre tanzpädagogischen Konzepte entstehen an der Schnittstelle von Körper,
