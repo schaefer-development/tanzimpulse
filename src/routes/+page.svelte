@@ -5,14 +5,12 @@
 
 	let { data }: PageProps = $props();
 
-	const motivAusbildungen = asset('images/startpage/ausbildungen25.jpg');
-	const motivAusbildungenWebp = asset('images/startpage/ausbildungen25.webp');
+	const motivAusbildungen = asset('images/startpage/ausbildungen26.jpg');
+	const motivAusbildungenWebp = asset('images/startpage/ausbildungen26.webp');
 
-	const motivWorkshops = asset('images/startpage/workshops25.jpg');
-	const motivWorkshopsWebp = asset('images/startpage/workshops25.webp');
+	const motivWorkshops = asset('images/startpage/workshops26.jpg');
+	const motivWorkshopsWebp = asset('images/startpage/workshops26.webp');
 </script>
-
-<h1 class="ti_headline_blue_bold mb-8">Tanzpädagogik: Ausbildung und Fortbildung</h1>
 
 <section class="relative grid grid-cols-1 gap-12 pb-12 lg:grid-cols-2">
 	<div class="cardWrap grow">
@@ -27,9 +25,9 @@
 			</picture>
 
 			<div class="py-8">
-				<h2 class="px-8 pb-4 text-2xl font-bold tracking-wide text-white uppercase lg:text-3xl">
+				<h1 class="px-8 pb-4 text-2xl font-bold tracking-wide text-white uppercase lg:text-3xl">
 					Ausbildungen
-				</h2>
+				</h1>
 
 				<p class="px-8 text-white">
 					Werde Tanzpädagogin/ Tanzpädagoge, geschult durch unser kompetentes Team und integriere
@@ -62,9 +60,9 @@
 			</picture>
 
 			<div class="py-8">
-				<h2 class="px-8 pb-4 text-2xl font-bold tracking-wide text-white uppercase lg:text-3xl">
+				<h1 class="px-8 pb-4 text-2xl font-bold tracking-wide text-white uppercase lg:text-3xl">
 					Workshops
-				</h2>
+				</h1>
 
 				<p class="px-8 text-white">
 					Immer aktuell sein, mit Impulsen für die tanzpädagogische Praxis für alle
