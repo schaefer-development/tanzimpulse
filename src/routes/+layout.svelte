@@ -10,12 +10,91 @@
 
 	import '../app.css';
 
-	import { asset, resolve } from '$app/paths';
+	import { asset } from '$app/paths';
 	import { page } from '$app/state';
 	import { pageMetadata, SITE_NAME } from '#lib/seo';
 
 	let { children } = $props();
 	let seo = $derived(pageMetadata(page.url.pathname, page.data.seminar));
+
+	const heroFrames = [asset('hero2.webp'), asset('hero4.webp'), asset('hero3.webp')];
+
+	const heroSequence = [0, 1, 2, 1];
+	const heroFrameDuration = 2000;
+
+	let heroFrame = $state(0);
+	let previousHeroFrame = $state(-1);
+	let heroBackground = $state<HTMLDivElement>();
+
+	function scrollToContent(event: MouseEvent) {
+		event.preventDefault();
+
+		document.getElementById('CONTENT')?.scrollIntoView({
+			behavior: 'smooth',
+			block: 'start'
+		});
+	}
+
+	$effect(() => {
+		const background = heroBackground;
+		if (!background) return;
+
+		const images = Array.from(background.querySelectorAll('img'));
+		const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+		let loaded = false;
+		let disposed = false;
+		let timer: number | undefined;
+		let step = 0;
+
+		function stop() {
+			window.clearInterval(timer);
+			timer = undefined;
+		}
+
+		function updatePlayback() {
+			stop();
+
+			if (reducedMotion.matches) {
+				step = 0;
+				heroFrame = 0;
+				previousHeroFrame = -1;
+				return;
+			}
+
+			if (!loaded || document.hidden) return;
+
+			timer = window.setInterval(() => {
+				previousHeroFrame = heroSequence[step];
+				step = (step + 1) % heroSequence.length;
+				heroFrame = heroSequence[step];
+			}, heroFrameDuration);
+		}
+
+		reducedMotion.addEventListener('change', updatePlayback);
+		document.addEventListener('visibilitychange', updatePlayback);
+
+		// Erst abspielen, wenn alle vier Bilder angezeigt werden können.
+		void Promise.all(images.map((image) => image.decode())).then(
+			() => {
+				if (disposed) return;
+				loaded = true;
+				updatePlayback();
+			},
+			() => {
+				// Bei einem Ladefehler bleibt das erste Bild sichtbar.
+			}
+		);
+
+		return () => {
+			disposed = true;
+			stop();
+			reducedMotion.removeEventListener('change', updatePlayback);
+			document.removeEventListener('visibilitychange', updatePlayback);
+			heroFrame = 0;
+			previousHeroFrame = -1;
+		};
+	});
 </script>
 
 <svelte:head>
@@ -35,6 +114,7 @@
 	<meta name="twitter:description" content={seo.description} />
 	<meta name="twitter:image" content={seo.image} />
 	<meta name="twitter:image:alt" content={seo.imageAlt} />
+
 	{#if page.status >= 400}
 		<meta name="robots" content="noindex, follow" />
 	{/if}
@@ -74,69 +154,95 @@
 			<img src={asset('images/bg.svg')} alt="" />
 		</div>
 
-
-{#if page.route.id !== '/'}
-HALLO
-{/if}
-
-		<div id="LOGO" class="bg-white pt-14 pb-48">
-			<div
-				class="relative z-10 container mx-auto flex flex-col items-center justify-center px-0 md:px-6"
-			>
-				<div
-					class="relative z-10 container mx-auto flex flex-col items-center gap-x-24 gap-y-10 px-0 md:flex-row md:px-6"
-				>
-					<div class="flex aspect-video w-6/12 flex-col items-center justify-center gap-y-6">
-						<a
-							href={resolve('/')}
-							class="text-ti_blue_mat flex aspect-video w-6/12 max-w-[800px] min-w-[200px] grow items-center"
-						>
-							<img class="" src={asset('images/logo_ik.png')} alt="Logo interKultur Bonn" />
-						</a>
-
-						<a href={resolve('/')} class="flex h-14 w-full flex-col items-center">
-							<span class="text-center font-bold text-[#905ab7] lg:text-2xl">
-								interKultur Bonn
-							</span>
-						</a>
-					</div>
-
-					<div class="flex aspect-video w-6/12 flex-col items-center justify-center gap-y-6">
-						<a
-							href={resolve('/')}
-							class="text-ti_blue_mat flex aspect-video w-6/12 max-w-[800px] min-w-[200px] grow items-center"
-						>
-							<div class="h-auto w-10/12">
-								<Logo />
-							</div>
-						</a>
-
-						<a href={resolve('/')} class="flex h-14 w-full flex-col">
-							<span class="text-ti_blue_mat text-center font-bold lg:text-2xl">
-								Tanzimpulse bei interKultur
-							</span>
-							<br />
-							<span class="text-ti_blue_mat text-center tracking-wide uppercase">
-								Tanzpädagogik – Zusatzausbildung und Fortbildung
-							</span>
-						</a>
-					</div>
+		{#if page.route.id !== '/'}
+			<div class="relative mx-auto flex w-full max-w-7xl gap-32 py-12">
+				<div class="text-ti_blue_mat w-56">
+					<Logo />
+					<span class="w-full py-4 text-center text-xs tracking-wider uppercase"
+						>Tanzimpulse bei Interkultur</span
+					>
 				</div>
-
-				<div class="flex h-32 flex-col items-center justify-center text-center lg:text-xl">
-					<span class="tracking-wider uppercase"
-						>staatlich anerkannte Einrichtung der Weiterbildung</span
-					>
-					<br />
-					<span class="text-sm opacity-60"
-						>Alle Angebote der Tanzimpulse sind für Multiplikatoren und Tanzbegeisterte offen!</span
-					>
+				<div class="w-56">
+					<img
+						class=" relative mx-auto w-full"
+						src={asset('images/logo_ik.png')}
+						alt="Logo interKultur Bonn"
+					/>
 				</div>
 			</div>
-		</div>
+		{:else}
+			<div class="relative mb-[10vh] h-[70vh] w-full overflow-hidden">
+				<div
+					class="hero-frames absolute -mt-[1%] -ml-[2%] h-[106%] w-[104%] blur"
+					bind:this={heroBackground}
+					aria-hidden="true"
+				>
+					{#each heroFrames as src, index (src)}
+						<img
+							{src}
+							alt=""
+							width="1500"
+							height="1000"
+							fetchpriority={index === 0 ? 'high' : 'auto'}
+							class:active={index === heroFrame}
+							class:previous={index === previousHeroFrame}
+							class:fade-in={index === heroFrame && previousHeroFrame !== -1}
+						/>
+					{/each}
+
+					<div
+						class="from-ti_blue_accent/30 to-bg-white absolute top-0 left-0 z-50 h-full w-full bg-gradient-to-br"
+					></div>
+				</div>
+
+				<!--- ----->
+
+				<div class="absolute top-0 left-0 flex h-[60vh] w-full">
+					<div class="left flex w-72 justify-center">
+						<div class="relative top-12 flex w-48 flex-col text-white">
+							<div class="w-full"><Logo /></div>
+							<span class="w-full py-4 text-center text-xs tracking-wider uppercase"
+								>Tanzimpulse bei Interkultur</span
+							>
+							<img
+								class=" relative mx-auto w-6/12"
+								src={asset('images/logo_ik_weiss.png')}
+								alt="Logo interKultur Bonn"
+							/>
+						</div>
+					</div>
+					<div class="center grow">
+						<div
+							class="logo relative mx-auto flex h-[60vh] w-full max-w-[96rem] flex-col items-center justify-center tracking-wide"
+						>
+							<h1
+								class="relative text-5xl font-bold tracking-wide text-white uppercase text-shadow-lg lg:text-7xl"
+							>
+								Tanz schafft Impulse
+							</h1>
+							<h2
+								class="relative text-2xl tracking-wide text-white uppercase text-shadow-lg lg:text-3xl"
+							>
+								Egal ob beruflich oder privat – mach einen Schritt nach vorn
+							</h2>
+							<a
+								class="bg-ti_blue_accent hover:bg-ti_blue_accent-dark hover:text-ti_blue_accent hover:border-ti_blue_accent relative mt-16 inline-block w-fit rounded-full border-2 border-white px-8 py-4 font-bold text-white uppercase transition-all duration-300 ease-in-out hover:bg-white"
+								href="#CONTENT"
+								onclick={scrollToContent}
+							>
+								Entdecke jetzt unsere Angebote
+							</a>
+						</div>
+					</div>
+					<div class="right w-72"></div>
+				</div>
+			</div>
+
+			<!--- ----->
+		{/if}
 
 		<div id="CONTENT">
-			<div class="relative container mx-auto -mt-32 mb-20 px-2 lg:px-6">
+			<div class="relative container mx-auto mb-20 p-12 px-2 lg:px-6">
 				{@render children()}
 			</div>
 		</div>
@@ -144,3 +250,49 @@ HALLO
 
 	<Footer />
 </div>
+
+<style>
+	.hero-frames {
+		pointer-events: none;
+		isolation: isolate;
+	}
+
+	.hero-frames img {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: 50% 0%;
+		opacity: 0;
+	}
+
+	.hero-frames img.previous {
+		z-index: 1;
+		opacity: 1;
+	}
+
+	.hero-frames img.active {
+		z-index: 2;
+		opacity: 1;
+	}
+
+	.hero-frames img.fade-in {
+		animation: hero-fade-in 2000ms ease-in-out;
+	}
+	@keyframes hero-fade-in {
+		from {
+			opacity: 0;
+		}
+
+		to {
+			opacity: 1;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.hero-frames img.fade-in {
+			animation: none;
+		}
+	}
+</style>

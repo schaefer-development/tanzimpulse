@@ -124,12 +124,12 @@
 						<div class="pt-4">
 							<h2 class="ti_headline_blue_light mb-4 text-center">Constanze Moschner</h2>
 							<p>
-								Musikpädagogin, Diplom-Tanzpädagogin (TI), tätig an der Musikschule der Stadt Leverkusen im
-								Elementarbereich musikalische und tänzerische Früherziehung sowie Klavier. Die enge
-								Verbindung von Tanz und Musik ist ein Schwerpunkt ihrer Arbeit im kreativen Umgang
-								mit Bewegung. Ihr musikpädagogisches Studium absolvierte sie an der Universität Köln
-								sowie an der Folkwang-Universität der Künste in Essen. Sie ist freischaffend an
-								verschiedenen Musik- und Tanzprojekten beteiligt.
+								Musikpädagogin, Diplom-Tanzpädagogin (TI), tätig an der Musikschule der Stadt
+								Leverkusen im Elementarbereich musikalische und tänzerische Früherziehung sowie
+								Klavier. Die enge Verbindung von Tanz und Musik ist ein Schwerpunkt ihrer Arbeit im
+								kreativen Umgang mit Bewegung. Ihr musikpädagogisches Studium absolvierte sie an der
+								Universität Köln sowie an der Folkwang-Universität der Künste in Essen. Sie ist
+								freischaffend an verschiedenen Musik- und Tanzprojekten beteiligt.
 							</p>
 						</div>
 					</div>
