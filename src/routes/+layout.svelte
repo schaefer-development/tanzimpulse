@@ -191,7 +191,7 @@
 					{/each}
 
 					<div
-						class="from-ti_blue_accent/30 to-bg-white absolute top-0 left-0 z-50 h-full w-full bg-gradient-to-br"
+						class="from-ti_blue_accent/0 to-bg-white absolute top-0 left-0 z-50 h-full w-full bg-gradient-to-br"
 					></div>
 				</div>
 
@@ -223,7 +223,7 @@
 							<h2
 								class="relative text-2xl tracking-wide text-white uppercase text-shadow-lg lg:text-3xl"
 							>
-								Egal ob beruflich oder privat – mach einen Schritt nach vorn
+								Egal ob beruflich oder privat – mach einen Tanzschritt nach vorn
 							</h2>
 							<a
 								class="bg-ti_blue_accent hover:bg-ti_blue_accent-dark hover:text-ti_blue_accent hover:border-ti_blue_accent relative mt-16 inline-block w-fit rounded-full border-2 border-white px-8 py-4 font-bold text-white uppercase transition-all duration-300 ease-in-out hover:bg-white"
