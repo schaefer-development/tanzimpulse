@@ -74,6 +74,11 @@
 			<img src={asset('images/bg.svg')} alt="" />
 		</div>
 
+
+{#if page.route.id !== '/'}
+HALLO
+{/if}
+
 		<div id="LOGO" class="bg-white pt-14 pb-48">
 			<div
 				class="relative z-10 container mx-auto flex flex-col items-center justify-center px-0 md:px-6"
