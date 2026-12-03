@@ -236,8 +236,8 @@
 		left: 10%;
 		width: 80%;
 		height: 60%;
-		background-color: rgb(45 47 50);
+		background-color: rgba(45, 47, 50,0.5);
 		pointer-events: none;
-		filter: blur(2em);
+		filter: blur(1em);
 	}
 </style>
