@@ -15,17 +15,16 @@
 			>
 				<div class="flex w-full flex-col items-center gap-x-24 gap-y-10 pb-10 lg:flex-row">
 					<div class="flex w-6/12 justify-center lg:justify-end">
-						<img
-							alt="Logo interKultur Bonn"
-							class="max-h-48 p-4"
-							src={resolve('images/logo_ik.png')}
-						/>
-					</div>
-
-					<div class="flex w-6/12 justify-center lg:justify-start">
 						<div class="w-4/12 max-w-[250px] min-w-[150px] text-white">
 							<Logo />
 						</div>
+					</div>
+					<div class="flex w-6/12 justify-center lg:justify-start">
+						<img
+							alt="Logo interKultur Bonn"
+							class="max-h-25 p-4"
+							src={resolve('images/logo_ik_weiss.png')}
+						/>
 					</div>
 				</div>
 
