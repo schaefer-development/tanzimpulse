@@ -56,7 +56,7 @@
 							<ul class="pt-2">
 								{#each seminar.dokumente as dokument (dokument.id)}
 									<li class="flex flex-row items-center pb-4">
-										<a href={dokument.url} target="_blank" class="hyperlink"
+										<a href={dokument.url} target="_blank" rel="external noopener noreferrer" class="hyperlink"
 											><svg
 												xmlns="http://www.w3.org/2000/svg"
 												class="mr-1 inline-block h-6 w-6"

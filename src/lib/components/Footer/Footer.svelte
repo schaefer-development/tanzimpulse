@@ -59,7 +59,7 @@
 				</p>
 
 				<p class="text-center md:text-right">
-					<a target="_blank" href="/content/2809-403_Zertifikat_interKultur.pdf">
+					<a target="_blank" rel="noopener noreferrer" href="/content/2809-403_Zertifikat_interKultur.pdf">
 						<span class="block pt-12">Gütesiegelverbund Weiterbildung e.V.</span>
 						<span class="block pb-4">
 							Aus der Praxis für die Praxis der Weiterbildung <br />Qualitätsentwicklung und
@@ -91,12 +91,12 @@
 					<a
 						class="hover:text-ti_blue_accent transition-all duration-300 ease-in-out"
 						href="{base}/content/AGB_tanzimpulse_interkultur.pdf"
-						target="_blank">AGB</a
+						target="_blank" rel="noopener noreferrer">AGB</a
 					><br />
 					<a
 						class="hover:text-ti_blue_accent transition-all duration-300 ease-in-out"
 						href="{base}/content/widerrufsbelehrung_tanzimpulse_bei_interkultur.pdf"
-						target="_blank">Widerrufsbelehrung</a
+						target="_blank" rel="noopener noreferrer">Widerrufsbelehrung</a
 					>
 					<br />
 					© {date}
