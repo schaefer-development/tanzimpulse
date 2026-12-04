@@ -533,7 +533,7 @@
 					Weitere Dokumente des Vereins für Weiterbildung und Friedensarbeit:
 					<br />
 					<a
-						href=""
+						href="https://www.facebook.com/privacy/policy/"
 						class="hyperlink"
 						target="_blank"
 						rel="noopener noreferrer"

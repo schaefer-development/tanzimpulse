@@ -5,11 +5,11 @@
 
 	let { data }: PageProps = $props();
 
-	const motivAusbildungen = asset('images/startpage/ausbildungen25.jpg');
-	const motivAusbildungenWebp = asset('images/startpage/ausbildungen25.webp');
+	const motivAusbildungen = asset('images/startpage/ausbildungen26.jpg');
+	const motivAusbildungenWebp = asset('images/startpage/ausbildungen26.webp');
 
-	const motivWorkshops = asset('images/startpage/workshops25.jpg');
-	const motivWorkshopsWebp = asset('images/startpage/workshops25.webp');
+	const motivWorkshops = asset('images/startpage/workshops26.jpg');
+	const motivWorkshopsWebp = asset('images/startpage/workshops26.webp');
 </script>
 
 <h1 class="ti_headline_blue_bold mb-8">Tanzpädagogik: Ausbildung und Fortbildung</h1>

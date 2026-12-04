@@ -27,7 +27,7 @@
 							rel="noopener noreferrer"
 							target="_blank"
 						>
-							AktionTanz - Bundesverband Tanz in Bildung und Gesellschaft e.V.
+							Aktion Tanz - Bundesverband Tanz in Bildung und Gesellschaft e.V.
 						</a>
 					</li>
 				</ul>
