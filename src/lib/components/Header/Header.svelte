@@ -1,5 +1,4 @@
 <script lang="ts">
-	import Logo from '#lib/components/Logo/Logo.svelte';
 	import { resolve } from '$app/paths';
 
 	let open = $state(false);
@@ -7,31 +6,11 @@
 	const toggleMenu = () => {
 		open = !open;
 	};
-
-	import { page } from '$app/state';
-	import { asset } from '$app/paths';
 </script>
 
 <header class="bg-ti_blue_mat sticky top-0 z-50 shadow-xl">
-	<nav class="container mx-auto flex h-18 w-full flex-wrap px-6">
-		<div class="logo flex h-auto items-center gap-8 text-white">
-			{#if page.route.id !== '/'}<div class="h-auto w-24">
-					<a href={resolve('/')}><Logo /></a>
-				</div>
-
-				<span class="hidden text-xs tracking-widest uppercase md:inline-block"
-					>Tanzimpulse bei interkultur</span
-				>
-				<img
-					class=" relative h-9"
-					src={asset('images/logo_ik_weiss.png')}
-					alt="Logo interKultur Bonn"
-				/>
-			{/if}
-		</div>
-
-		<div class="spacer grow"></div>
-		<div class="flex items-center">
+	<nav class="container mx-auto flex w-full flex-wrap items-center justify-end px-6 py-4">
+		<div class="block">
 			<button
 				type="button"
 				onclick={toggleMenu}
