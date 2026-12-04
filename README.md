@@ -36,3 +36,10 @@ npm run build
 You can preview the production build with `npm run preview`.
 
 > To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+
+## Dependency updates
+
+`ncu` respects installed peer dependencies through `.ncurc.cjs`. TypeScript major upgrades
+require compatible releases of both `svelte-check` and `typescript-eslint`.
+Node type definitions receive updates within the runtime major configured in `.tool-versions`.
+Nodemailer includes its own TypeScript declarations, so `@types/nodemailer` is not needed.
