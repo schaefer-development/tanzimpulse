@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { getSeminarEventData } from '$lib/helpers';
+	import { getSeminarEventData } from '#lib/helpers';
 
 	let { seminar }: { seminar: Seminar } = $props();
 	let event = $derived(getSeminarEventData(seminar));

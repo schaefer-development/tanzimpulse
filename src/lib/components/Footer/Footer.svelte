@@ -1,8 +1,8 @@
 <script lang="ts">
-	import Logo from '$lib/components/Logo/Logo.svelte';
-	import { base } from '$app/paths';
+	import Logo from '#lib/components/Logo/Logo.svelte';
+	import { asset, resolve } from '$app/paths';
 
-	let certificate = '/images/logo_guetesiegelverbund.png';
+	const certificate = asset('images/logo_guetesiegelverbund.png');
 
 	let date = new Date().getFullYear();
 </script>
@@ -11,12 +11,16 @@
 	<div class="container mx-auto flex flex-col py-24">
 		<div class="___logoandtitle pb-10">
 			<a
-				href="{base}/"
+				href={resolve('/')}
 				class="text-center text-white transition duration-300 ease-in-out outline-none focus:outline-none"
 			>
 				<div class="flex w-full flex-col items-center gap-x-24 gap-y-10 pb-10 lg:flex-row">
 					<div class="flex w-6/12 justify-center lg:justify-end">
-						<img alt="Logo interKultur Bonn" class="max-h-48 p-4" src="{base}/images/logo_ik.png" />
+						<img
+							alt="Logo interKultur Bonn"
+							class="max-h-48 p-4"
+							src={asset('images/logo_ik.png')}
+						/>
 					</div>
 
 					<div class="flex w-6/12 justify-center lg:justify-start">
@@ -55,7 +59,11 @@
 				</p>
 
 				<p class="text-center md:text-right">
-					<a target="_blank" rel="noopener noreferrer" href="/content/2809-403_Zertifikat_interKultur.pdf">
+					<a
+						target="_blank"
+						rel="noopener noreferrer"
+						href={asset('content/2809-403_Zertifikat_interKultur.pdf')}
+					>
 						<span class="block pt-12">Gütesiegelverbund Weiterbildung e.V.</span>
 						<span class="block pb-4">
 							Aus der Praxis für die Praxis der Weiterbildung <br />Qualitätsentwicklung und
@@ -75,24 +83,26 @@
 			<div class="text-center md:text-left">
 				<p>
 					<a
-						href="{base}/impressum"
+						href={resolve('/impressum')}
 						aria-label="Impressum"
 						class="hover:text-ti_blue_accent transition-all duration-300 ease-in-out">Impressum</a
 					><br />
 					<a
-						href="{base}/datenschutz"
+						href={resolve('/datenschutz')}
 						aria-label="Datenschutz"
 						class="hover:text-ti_blue_accent transition-all duration-300 ease-in-out">Datenschutz</a
 					><br />
 					<a
 						class="hover:text-ti_blue_accent transition-all duration-300 ease-in-out"
-						href="{base}/content/AGB_tanzimpulse_interkultur.pdf"
-						target="_blank" rel="noopener noreferrer">AGB</a
+						href={asset('content/AGB_tanzimpulse_interkultur.pdf')}
+						target="_blank"
+						rel="noopener noreferrer">AGB</a
 					><br />
 					<a
 						class="hover:text-ti_blue_accent transition-all duration-300 ease-in-out"
-						href="{base}/content/widerrufsbelehrung_tanzimpulse_bei_interkultur.pdf"
-						target="_blank" rel="noopener noreferrer">Widerrufsbelehrung</a
+						href={asset('content/widerrufsbelehrung_tanzimpulse_bei_interkultur.pdf')}
+						target="_blank"
+						rel="noopener noreferrer">Widerrufsbelehrung</a
 					>
 					<br />
 					© {date}
