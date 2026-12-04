@@ -106,7 +106,7 @@
 							</div>
 						</a>
 
-						<a href={resolve('/')} class="flex h-14 w-full flex-col">
+						<a href={resolve('/')} class="flex h-14 h-auto w-full flex-col">
 							<span class="text-ti_blue_mat text-center font-bold lg:text-2xl">
 								Tanzimpulse bei interKultur
 							</span>
@@ -118,11 +118,10 @@
 					</div>
 				</div>
 
-				<div class="flex h-32 flex-col items-center justify-center text-center lg:text-xl">
-					<span class="tracking-wider uppercase"
+				<div class="flex flex-col items-center justify-center pt-6 text-center lg:text-xl">
+					<span class="block tracking-wider uppercase"
 						>staatlich anerkannte Einrichtung der Weiterbildung</span
 					>
-					<br />
 					<span class="text-sm opacity-60"
 						>Alle Angebote der Tanzimpulse sind für Multiplikatoren und Tanzbegeisterte offen!</span
 					>
