@@ -24,6 +24,6 @@ export const graphQLError = { message: 'GraphQL Fehler' };
 
 export function getDataGiveString(incomingData: Record<string, unknown>) {
 	// Prevent CMS text containing </script> from breaking out of the JSON-LD script element.
-	const json = JSON.stringify(incomingData).replace(/</g, '\\u003c');
+	const json = JSON.stringify(incomingData).replaceAll('<', '\\u003c');
 	return `<script type="application/ld+json">${json}</script>`;
 }
