@@ -29,11 +29,11 @@
 					</div>
 				</div>
 
-				<h1
+				<p
 					class="text-xl font-extralight tracking-wider uppercase sm:text-xl md:text-2xl lg:text-3xl"
 				>
 					<span class="font-bold">Tanzimpulse bei interKultur </span>
-				</h1>
+				</p>
 				<p class="text-base tracking-wide sm:text-lg md:text-xl lg:text-2xl">
 					staatlich anerkannte Einrichtung der Weiterbildung
 				</p>
