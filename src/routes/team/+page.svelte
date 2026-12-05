@@ -104,8 +104,8 @@
 					<div class="___single_employee flex flex-col py-4">
 						<img
 							class="mx-auto h-16 w-16 rounded-full md:h-24 md:w-24 lg:h-32 lg:w-32"
-							src="{base}/images/employees/default.jpg"
-							alt=""
+							src="{base}/images/employees/meyer.jpg"
+							alt="Anne Meyer | Tanzimpulse"
 						/>
 						<div class="pt-4">
 							<h2 class="ti_headline_blue_light mb-4 text-center">Anne Meyer</h2>
@@ -158,8 +158,8 @@
 					<div class="___single_employee flex flex-col py-4">
 						<img
 							class="mx-auto h-16 w-16 rounded-full md:h-24 md:w-24 lg:h-32 lg:w-32"
-							src="{base}/images/employees/default.jpg"
-							alt=""
+							src="{base}/images/employees/von_redey.jpg"
+							alt="Anna von Rédey | Tanzimpulse"
 						/>
 						<div class="pt-4">
 							<h2 class="ti_headline_blue_light mb-4 text-center">Anna von Rédey</h2>

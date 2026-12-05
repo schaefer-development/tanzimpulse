@@ -21,7 +21,7 @@
 					</li>
 					<li>
 						<a class="hyperlink" href="https://aktiontanz.de/" rel="noreferrer" target="_blank">
-							AktionTanz - Bundesverband Tanz in Bildung und Gesellschaft e.V.</a
+							Aktion Tanz - Bundesverband Tanz in Bildung und Gesellschaft e.V.</a
 						>
 					</li>
 				</ul>
