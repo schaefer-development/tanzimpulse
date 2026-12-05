@@ -1,11 +1,13 @@
 <script lang="ts">
 	import type { PageProps } from './$types';
-	import { base } from '$app/paths';
+	import { asset, base } from '$app/paths';
 	import DefaultCard from '$lib/components/DefaultCard/DefaultCard.svelte';
 	let { data }: PageProps = $props();
 
-	let motivAusbildungen = ' /images/startpage/ausbildungen25.jpg';
-	let motifWorkshops = ' /images/startpage/workshops25.jpg';
+	const motivAusbildungen = asset('/images/startpage/ausbildungen26.jpg');
+	const motivAusbildungenWebp = asset('/images/startpage/ausbildungen26.webp');
+	const motivWorkshops = asset('/images/startpage/workshops26.jpg');
+	const motivWorkshopsWebp = asset('/images/startpage/workshops26.webp');
 </script>
 
 <svelte:head>
@@ -16,15 +18,11 @@
 	<div class="cardWrap grow">
 		<div class="bg-ti_blue_mat shadow-xl transition duration-300 ease-in-out">
 			<picture>
-				<source
-					srcset={motivAusbildungen.replace('.jpg', '.webp')}
-					type="webp"
-					class="aspect-video w-full object-cover object-center"
-				/>
+				<source srcset={motivAusbildungenWebp} type="image/webp" />
 				<img
 					src={motivAusbildungen}
 					class="aspect-video w-full object-cover object-top"
-					alt="Werde Tanzpädagogin/ Tanzpädagoge bei Tanzimpulse "
+					alt="Eine Tänzerin stützt sich mit einer Hand auf dem Studioboden ab"
 				/>
 			</picture>
 			<div class="py-8">
@@ -51,11 +49,11 @@
 	<div class="cardWrap grow">
 		<div class="bg-ti_cyan_mat shadow-xl transition duration-300 ease-in-out">
 			<picture>
-				<source srcset={motifWorkshops.replace('.jpg', '.webp')} type="webp" />
+				<source srcset={motivWorkshopsWebp} type="image/webp" />
 				<img
-					src={motifWorkshops}
+					src={motivWorkshops}
 					class="aspect-video w-full object-cover object-center"
-					alt="Werde Tanzpädagogin/ Tanzpädagoge bei Tanzimpulse "
+					alt="Eine Tanzgruppe posiert gemeinsam im Studio"
 				/>
 			</picture>
 			<div class="py-8">

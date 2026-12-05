@@ -2,6 +2,8 @@
 	<title>Videos</title>
 </svelte:head>
 
+<h2 class="ti_headline_blue_bold mb-8 text-center">Tanzprojekte und Videos</h2>
+
 <section>
 	<div class="container flex flex-col">
 		<div class="grid grid-cols-1 gap-10 sm:grid-cols-2">
