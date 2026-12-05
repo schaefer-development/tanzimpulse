@@ -15,12 +15,12 @@
 
 				<ul class="mb-4 py-4">
 					<li>
-						<a class="hyperlink" href="http://www.lag-tanz-nrw.de/" rel="noreferrer" target="_blank"
+						<a class="hyperlink" href="http://www.lag-tanz-nrw.de/" rel="noopener noreferrer" target="_blank"
 							>Landesarbeitsgemeinschaft Tanz NRW</a
 						>
 					</li>
 					<li>
-						<a class="hyperlink" href="https://aktiontanz.de/" rel="noreferrer" target="_blank">
+						<a class="hyperlink" href="https://aktiontanz.de/" rel="noopener noreferrer" target="_blank">
 							AktionTanz - Bundesverband Tanz in Bildung und Gesellschaft e.V.</a
 						>
 					</li>
@@ -32,7 +32,7 @@
 						<a
 							class="hyperlink"
 							href="http://www.neues-lernen.info/home.html"
-							rel="noreferrer"
+							rel="noopener noreferrer"
 							target="_blank">Bildungswerk neues lernen</a
 						>
 					</li>
@@ -40,7 +40,7 @@
 						<a
 							class="hyperlink"
 							href="http://www.sk-kultur.de/tanz/"
-							rel="noreferrer"
+							rel="noopener noreferrer"
 							target="_blank">Deutsches Tanzarchiv Köln / SK-Stiftung Kultur</a
 						>
 					</li>
@@ -48,7 +48,7 @@
 						<a
 							class="hyperlink"
 							href="http://www.landesbuerotanz.de/tanzvermittlung/"
-							rel="noreferrer"
+							rel="noopener noreferrer"
 							target="_blank">Tanzvermittlung | Landesbüro Tanz NRW</a
 						>
 					</li>
@@ -57,7 +57,7 @@
 						<a
 							class="hyperlink"
 							href="http://www.musenkuss-koeln.de/"
-							rel="noreferrer"
+							rel="noopener noreferrer"
 							target="_blank">Musenkuss Köln</a
 						>
 					</li>
@@ -68,7 +68,7 @@
 						<a
 							class="hyperlink"
 							href="https://www.tanzfabrik-siegburg.de/"
-							rel="noreferrer"
+							rel="noopener noreferrer"
 							target="_blank">Tanzfabrik Siegburg</a
 						>
 					</li>
@@ -77,7 +77,7 @@
 						<a
 							class="hyperlink"
 							href="https://www.meine-tanzschule-koeln.de/"
-							rel="noreferrer"
+							rel="noopener noreferrer"
 							target="_blank">Tanzschule Auftakt</a
 						>
 					</li>
@@ -86,7 +86,7 @@
 						<a
 							class="hyperlink"
 							href="https://www.sichtartundweise.de/"
-							rel="noreferrer"
+							rel="noopener noreferrer"
 							target="_blank">Sicht Art+Weise</a
 						>
 					</li>
@@ -95,7 +95,7 @@
 					TANZIMPULSE sind nach § 9 AWBG als staatliche Weiterbildungs-Einrichtung anerkannt. <a
 						class="hyperlink"
 						href="https://www.bildungsurlaub.de/bildungsurlaub-angebote/grundstufe-tanzpaedagogik/148025"
-						rel="noreferrer"
+						rel="noopener noreferrer"
 						target="_blank">Sonder- oder Bildungsurlaub</a
 					> kann somit beantragt werden.
 				</p>
