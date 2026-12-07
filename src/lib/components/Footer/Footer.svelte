@@ -34,7 +34,7 @@
 					<span class="font-bold">Tanzimpulse bei interKultur </span>
 				</p>
 				<p class="text-base tracking-wide sm:text-lg md:text-xl lg:text-2xl">
-					staatlich anerkannte Einrichtung der Weiterbildung
+					Staatlich anerkannte Einrichtung der Weiterbildung
 				</p>
 			</a>
 		</div>

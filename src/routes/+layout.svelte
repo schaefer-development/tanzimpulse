@@ -69,82 +69,50 @@
 
 		<!-- Hero: nur auf der Startseite -->
 		{#if isHomepage}
-			<div class="bg-ti_blue_mat-dark relative isolate z-10 w-full overflow-hidden">
-				<img
-					src={asset('/hero_start.webp')}
-					alt=""
-					fetchpriority="high"
-					class="absolute inset-0 h-full w-full object-cover object-[69%_50%]"
-				/>
+			<div class="bg_start h-auto w-full">
 				<div
-					class="overlay pointer-events-none absolute inset-0"
-					style:background-image={`url('${asset('/overlay.png')}')`}
-					aria-hidden="true"
-				></div>
+					class="relative isolate z-10 mx-auto flex w-full max-w-[1490px] flex-col items-center justify-center overflow-hidden py-12 xl:py-24"
+				>
+					<h1
+						class="  text-ti_blue_mat flex flex-col text-center
+						text-2xl font-bold
+						
+					
+						tracking-wide
+						md:text-3xl/7
+						 lg:text-4xl/9
+						 xl:text-5xl/12"
+					>
+						<span class="block uppercase">Tanzpädagogik</span>
+					</h1>
 
-				<div
-					class="hero_shading_top pointer-events-none absolute top-0 left-0 block h-3/12 w-full lg:hidden"
-					aria-hidden="true"
-				></div>
-				<div
-					class="hero_shading_bottom pointer-events-none absolute bottom-0 left-0 h-2/12 w-full"
-					aria-hidden="true"
-				></div>
+					<h2
+						class="text-ti_blue_mat 3xl:flex-row
+						flex
+						flex-col
+						 gap-x-2
+						 pt-2
+						 pb-6 text-center text-lg/5 md:text-2xl/7 lg:text-3xl/9 xl:text-4xl/10"
+					>
+						<span class="relative font-normal">Ob beruflich oder privat – </span>
+						<span class="relative font-normal">mach einen Schritt nach vorn!</span>
+					</h2>
 
-				<div class="relative flex min-h-[70vh] flex-col">
-					<!-- Logo-Bereich -->
-					<div class="flex min-h-[9rem] items-center justify-between px-6 py-6 sm:px-12">
-						<div class="flex flex-col items-center gap-2 text-white">
-							<div class="logo_ti relative w-36">
-								<Logo />
-							</div>
-							<span class="text-sm">Tanzimpulse bei interKultur</span>
-						</div>
-
-						<img
-							class="logo_ik h-auto w-38"
-							src={asset('/images/logo_ik_weiss.png')}
-							alt="Logo interKultur Bonn"
-						/>
-					</div>
-
-					<!-- Typografie und CTA -->
-					<div class="flex grow flex-col items-center justify-end px-6 pt-4 pb-16">
-						<h1
-							class="relative text-center text-4xl font-bold
-						tracking-wide text-white uppercase
-						text-shadow-lg md:text-5xl lg:text-6xl xl:text-7xl"
-						>
-							Tanz schafft Impulse
-						</h1>
-
-						<h2
-							class="hero_h2 relative py-4 text-center text-lg/5
-						tracking-wide text-white uppercase
-						md:text-xl/5
-						lg:py-6
-						 lg:text-xl/6
-						 xl:text-2xl/7"
-						>
-							<span class="relative inline-block"> Tanzpädagogik – ob beruflich oder privat: </span>
-
-							<span class="relative block"> mach einen Schritt nach vorn </span>
-						</h2>
-
-						<a
-							class="bg-ti_blue_accent hover:text-ti_blue_accent
+					<a
+						class="bg-ti_blue_accent hover:text-ti_blue_accent
 						hover:border-ti_blue_accent relative inline-block
 						w-fit rounded-full border-2 border-white
-						px-6 py-3 text-center text-xs/4 font-bold tracking-widest
+						px-4 py-3 text-center text-xs/4 font-bold tracking-widest
 						text-white uppercase transition-all duration-300
 						ease-in-out hover:bg-white
 						lg:px-8 lg:py-5 lg:text-base/4"
-							href="#CONTENT"
-							onclick={scrollToContent}
-						>
-							Entdecke jetzt unsere Angebote
-						</a>
-					</div>
+						href="#CONTENT"
+						onclick={scrollToContent}
+					>
+						Jetzt Angebote entdecken
+					</a>
+
+					<div class="badge absolute right-[4vw] bottom-0 aspect-square w-24 md:w-32 lg:w-48"></div>
 				</div>
 			</div>
 		{/if}
@@ -161,31 +129,14 @@
 </div>
 
 <style>
-	.overlay {
-		background-size: 36px 36px;
-		opacity: 0.15;
+	.badge {
+		background-image: url('badge.svg');
+		background-size: cover;
+		transform: rotate(9deg);
 	}
 
-	._hero_h2:before {
-		content: '';
-		position: absolute;
-		top: 20%;
-		left: 10%;
-		width: 80%;
-		height: 60%;
-		background-color: rgba(31, 50, 102, 0.3);
-		filter: blur(1em);
-	}
-
-	.hero_h2 {
-		text-shadow: rgba(0, 0, 0, 0.6) 1px 1px 3px;
-	}
-
-	.hero_shading_top {
-		background: linear-gradient(-180deg, rgba(20, 26, 35, 0.4) 0%, rgba(20, 26, 35, 0) 100%);
-	}
-
-	.hero_shading_bottom {
-		background: linear-gradient(0deg, rgba(20, 26, 35, 0.2) 0%, rgba(255, 255, 255, 0) 100%);
+	.bg_start {
+		background: #ffffff;
+		background: linear-gradient(-180deg, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0) 100%);
 	}
 </style>
