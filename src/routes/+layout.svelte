@@ -1,15 +1,32 @@
 <script lang="ts">
 	import Logo from '$lib/components/Logo/Logo.svelte';
+	import Header from '$lib/components/Header/Header.svelte';
+	import Footer from '$lib/components/Footer/Footer.svelte';
+
 	import '@fontsource/poppins/200.css';
 	import '@fontsource/poppins/400.css';
 	import '@fontsource/poppins/700.css';
 	import '@fontsource/poppins/800.css';
-	import Header from '$lib/components/Header/Header.svelte';
-	import Footer from '$lib/components/Footer/Footer.svelte';
+
 	import '../app.css';
-	import { base } from '$app/paths';
+
+	import { asset, base } from '$app/paths';
+	import { page } from '$app/state';
 
 	let { children } = $props();
+
+	let isHomepage = $derived(page.route.id === '/');
+
+	function scrollToContent(event: MouseEvent) {
+		event.preventDefault();
+
+		document.getElementById('CONTENT')?.scrollIntoView({
+			behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+				? 'instant'
+				: 'smooth',
+			block: 'start'
+		});
+	}
 </script>
 
 <svelte:head>
@@ -36,71 +53,96 @@
 	<meta name="theme-color" content="#ffffff" />
 </svelte:head>
 
-<div class="flex min-h-screen flex-col justify-between">
+<!-- Layout -->
+<div class="flex min-h-screen flex-col">
 	<Header />
 
-	<main class="relative top-0 mb-auto h-auto bg-neutral-100">
-		<div id="BUBBLES" class="absolute z-0 h-full w-full overflow-hidden opacity-30">
-			<img src="{base}/images/bg.svg" alt="" />
+	<main class="relative isolate grow bg-neutral-100">
+		<!-- Dekorativer Seitenhintergrund -->
+		<div
+			id="BUBBLES"
+			class="pointer-events-none absolute inset-0 z-0 overflow-hidden opacity-30"
+			aria-hidden="true"
+		>
+			<img src={asset('/images/bg.svg')} alt="" />
 		</div>
 
-		<div id="LOGO" class="bg-white pt-14 pb-48">
-			<div
-				class="relative z-10 container mx-auto flex flex-col items-center justify-center px-0 md:px-6"
-			>
+		<!-- Hero: nur auf der Startseite -->
+		{#if isHomepage}
+			<div class="bg-ti_blue_mat-dark relative isolate z-10 w-full overflow-hidden">
+				<img
+					src={asset('/hero_start.webp')}
+					alt=""
+					fetchpriority="high"
+					class="absolute inset-0 h-full w-full object-cover object-[65%_50%]"
+				/>
 				<div
-					class="relative z-10 container mx-auto flex flex-col items-center gap-x-24 gap-y-10 px-0 md:flex-row md:px-6"
-				>
-					<div class="flex aspect-video w-6/12 flex-col items-center justify-center gap-y-6">
-						<a
-							href="{base}/"
-							class="text-ti_blue_mat flex aspect-video w-6/12 max-w-[800px] min-w-[200px] grow items-center"
-						>
-							<img src="{base}/images/logo_ik.png" alt="Logo interKultur Bonn" />
-						</a>
+					class="overlay pointer-events-none absolute inset-0 opacity-20"
+					style:background-image={`url('${asset('/overlay.png')}')`}
+					aria-hidden="true"
+				></div>
+				<div class="hero-shading pointer-events-none absolute inset-0" aria-hidden="true"></div>
 
-						<a href="{base}/" class="flex h-14 w-full flex-col items-center">
-							<span class="text-center font-bold text-[#905ab7] lg:text-2xl">
-								interKultur Bonn
-							</span>
-						</a>
-					</div>
-
-					<div class="flex aspect-video w-6/12 flex-col items-center justify-center gap-y-6">
-						<a
-							href="{base}/"
-							class="text-ti_blue_mat flex aspect-video w-6/12 max-w-[800px] min-w-[200px] grow items-center"
-						>
-							<div class="h-auto w-10/12">
+				<div class="relative flex min-h-[70svh] flex-col">
+					<!-- Logo-Bereich -->
+					<div class="flex min-h-[9rem] items-center px-6 py-6 sm:px-12">
+						<div class="flex flex-col items-center gap-2 text-white">
+							<div class="w-28">
 								<Logo />
 							</div>
-						</a>
 
-						<a href="{base}/" class="flex h-auto w-full flex-col">
-							<span class="text-ti_blue_mat text-center font-bold lg:text-2xl">
-								Tanzimpulse bei interKultur
-							</span>
-							<br />
-							<span class="text-ti_blue_mat text-center tracking-wide uppercase">
-								Tanzpädagogik – Zusatzausbildung und Fortbildung
-							</span>
+							<p class="text-sm">Tanzimpulse bei interKultur</p>
+
+							<img
+								class="h-8 w-auto"
+								src={asset('/images/logo_ik_weiss.png')}
+								alt="Logo interKultur Bonn"
+							/>
+						</div>
+					</div>
+
+					<!-- Typografie und CTA -->
+					<div class="flex grow flex-col items-center justify-center px-6 pt-4 pb-12">
+						<h1
+							class="relative text-center text-3xl font-bold tracking-wide
+						text-white uppercase text-shadow-lg
+						lg:text-6xl xl:text-7xl"
+						>
+							Tanz schafft Impulse
+						</h1>
+
+						<h2
+							class="relative pt-3 pb-4 text-center text-lg/5
+						tracking-wide text-white uppercase text-shadow-lg
+						lg:pt-3 lg:pb-8 lg:text-xl/6
+						xl:pb-6 xl:text-2xl/7"
+						>
+							<span class="relative inline-block"> Tanzpädagogik – ob beruflich oder privat: </span>
+
+							<span class="relative block"> mach einen Schritt nach vorn </span>
+						</h2>
+
+						<a
+							class="bg-ti_blue_accent hover:text-ti_blue_accent
+						hover:border-ti_blue_accent relative inline-block
+						w-fit rounded-full border-2 border-white
+						px-6 py-3 text-center text-xs/4 font-bold tracking-widest
+						text-white uppercase transition-all duration-300
+						ease-in-out hover:bg-white
+						lg:px-8 lg:py-5 lg:text-base/4"
+							href="#CONTENT"
+							onclick={scrollToContent}
+						>
+							Entdecke jetzt unsere Angebote
 						</a>
 					</div>
 				</div>
-
-				<div class="flex flex-col items-center justify-center pt-6 text-center lg:text-xl">
-					<span class="block tracking-wider uppercase"
-						>staatlich anerkannte Einrichtung der Weiterbildung</span
-					>
-					<span class="text-sm opacity-60"
-						>Alle Angebote der Tanzimpulse sind für Multiplikatoren und Tanzbegeisterte offen!</span
-					>
-				</div>
 			</div>
-		</div>
+		{/if}
 
-		<div id="CONTENT">
-			<div class="relative container mx-auto -mt-32 mb-20 px-2 lg:px-6">
+		<!-- Seiteninhalt -->
+		<div id="CONTENT" class="relative z-10 scroll-mt-18">
+			<div class="container mx-auto mb-20 px-2 py-16 lg:px-6">
 				{@render children()}
 			</div>
 		</div>
@@ -108,3 +150,15 @@
 
 	<Footer />
 </div>
+
+<style>
+	.overlay {
+		background-size: 36px 36px;
+	}
+
+	.hero-shading {
+		background:
+			linear-gradient(110deg, rgb(20 26 35 / 65%), transparent 75%),
+			linear-gradient(to top, rgb(20 26 35 / 70%), transparent 85%);
+	}
+</style>
