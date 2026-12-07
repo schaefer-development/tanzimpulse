@@ -142,12 +142,12 @@
 						Ich habe die <a
 							class="hyperlink"
 							href="{base}/content/AGB_tanzimpulse_interkultur.pdf"
-							target="_blank" rel="noopener noreferrer">AGB</a
+							target="_blank">AGB</a
 						>, die
 						<a
 							class="hyperlink"
 							href="{base}/content/widerrufsbelehrung_tanzimpulse_bei_interkultur.pdf"
-							target="_blank" rel="noopener noreferrer">Widerrufsbelehrung</a
+							target="_blank">Widerrufsbelehrung</a
 						>
 						sowie die Maßnahmen zum
 						<a class="hyperlink" href="{base}/datenschutz">Datenschutz</a> gelesen und akzeptiert

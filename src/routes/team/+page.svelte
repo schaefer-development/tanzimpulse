@@ -201,7 +201,7 @@
 							</p>
 							<a
 								class="hyperlink"
-								rel="noopener noreferrer"
+								rel="”noreferrer”"
 								href="https://www.tanz-kommunikation.de"
 								target="_blank">tanz-kommunikation.de</a
 							>
