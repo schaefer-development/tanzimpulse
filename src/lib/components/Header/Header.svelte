@@ -13,7 +13,7 @@
 <header class="bg-ti_blue_mat sticky top-0 z-50 shadow-xl">
 	<nav class="container mx-auto flex h-18 w-full items-center px-4 sm:px-6">
 		{#if page.route.id !== '/'}
-			<div class="flex min-w-0 items-center gap-3 text-white md:gap-8">
+			<div class="flex min-w-0 items-center gap-6 text-white md:gap-8">
 				<a href={resolve('/')} aria-label="Tanzimpulse – Startseite" class="w-20 shrink-0 sm:w-24">
 					<Logo />
 				</a>
@@ -21,7 +21,7 @@
 					>Tanzimpulse bei interKultur</span
 				>
 				<img
-					class="h-6 w-auto sm:h-9"
+					class="h-7 w-auto sm:h-9"
 					src={asset('/images/logo_ik_weiss.png')}
 					alt="Logo interKultur Bonn"
 				/>

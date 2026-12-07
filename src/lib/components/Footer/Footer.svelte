@@ -15,7 +15,7 @@
 			>
 				<div class="flex w-full flex-col items-center gap-x-24 gap-y-10 pb-10 lg:flex-row">
 					<div class="flex w-6/12 justify-center lg:justify-end">
-						<div class="w-4/12 max-w-[250px] min-w-[150px] text-white">
+						<div class="w-4/12 max-w-[200px] min-w-[150px] text-white">
 							<Logo />
 						</div>
 					</div>

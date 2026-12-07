@@ -74,48 +74,57 @@
 					src={asset('/hero_start.webp')}
 					alt=""
 					fetchpriority="high"
-					class="absolute inset-0 h-full w-full object-cover object-[65%_50%]"
+					class="absolute inset-0 h-full w-full object-cover object-[69%_50%]"
 				/>
 				<div
-					class="overlay pointer-events-none absolute inset-0 opacity-20"
+					class="overlay pointer-events-none absolute inset-0"
 					style:background-image={`url('${asset('/overlay.png')}')`}
 					aria-hidden="true"
 				></div>
-				<div class="hero-shading pointer-events-none absolute inset-0" aria-hidden="true"></div>
 
-				<div class="relative flex min-h-[70svh] flex-col">
+				<div
+					class="hero_shading_top pointer-events-none absolute top-0 left-0 block h-3/12 w-full lg:hidden"
+					aria-hidden="true"
+				></div>
+				<div
+					class="hero_shading_bottom pointer-events-none absolute bottom-0 left-0 h-2/12 w-full"
+					aria-hidden="true"
+				></div>
+
+				<div class="relative flex min-h-[70vh] flex-col">
 					<!-- Logo-Bereich -->
-					<div class="flex min-h-[9rem] items-center px-6 py-6 sm:px-12">
+					<div class="flex min-h-[9rem] items-center justify-between px-6 py-6 sm:px-12">
 						<div class="flex flex-col items-center gap-2 text-white">
-							<div class="w-28">
+							<div class="logo_ti relative w-36">
 								<Logo />
 							</div>
-
-							<p class="text-sm">Tanzimpulse bei interKultur</p>
-
-							<img
-								class="h-8 w-auto"
-								src={asset('/images/logo_ik_weiss.png')}
-								alt="Logo interKultur Bonn"
-							/>
+							<span class="text-sm">Tanzimpulse bei interKultur</span>
 						</div>
+
+						<img
+							class="logo_ik h-auto w-38"
+							src={asset('/images/logo_ik_weiss.png')}
+							alt="Logo interKultur Bonn"
+						/>
 					</div>
 
 					<!-- Typografie und CTA -->
-					<div class="flex grow flex-col items-center justify-center px-6 pt-4 pb-12">
+					<div class="flex grow flex-col items-center justify-end px-6 pt-4 pb-16">
 						<h1
-							class="relative text-center text-3xl font-bold tracking-wide
-						text-white uppercase text-shadow-lg
-						lg:text-6xl xl:text-7xl"
+							class="relative text-center text-4xl font-bold
+						tracking-wide text-white uppercase
+						text-shadow-lg md:text-5xl lg:text-6xl xl:text-7xl"
 						>
 							Tanz schafft Impulse
 						</h1>
 
 						<h2
-							class="relative pt-3 pb-4 text-center text-lg/5
-						tracking-wide text-white uppercase text-shadow-lg
-						lg:pt-3 lg:pb-8 lg:text-xl/6
-						xl:pb-6 xl:text-2xl/7"
+							class="hero_h2 relative py-4 text-center text-lg/5
+						tracking-wide text-white uppercase
+						md:text-xl/5
+						lg:py-6
+						 lg:text-xl/6
+						 xl:text-2xl/7"
 						>
 							<span class="relative inline-block"> Tanzpädagogik – ob beruflich oder privat: </span>
 
@@ -154,11 +163,29 @@
 <style>
 	.overlay {
 		background-size: 36px 36px;
+		opacity: 0.15;
 	}
 
-	.hero-shading {
-		background:
-			linear-gradient(110deg, rgb(20 26 35 / 65%), transparent 75%),
-			linear-gradient(to top, rgb(20 26 35 / 70%), transparent 85%);
+	._hero_h2:before {
+		content: '';
+		position: absolute;
+		top: 20%;
+		left: 10%;
+		width: 80%;
+		height: 60%;
+		background-color: rgba(31, 50, 102, 0.3);
+		filter: blur(1em);
+	}
+
+	.hero_h2 {
+		text-shadow: rgba(0, 0, 0, 0.6) 1px 1px 3px;
+	}
+
+	.hero_shading_top {
+		background: linear-gradient(-180deg, rgba(20, 26, 35, 0.4) 0%, rgba(20, 26, 35, 0) 100%);
+	}
+
+	.hero_shading_bottom {
+		background: linear-gradient(0deg, rgba(20, 26, 35, 0.2) 0%, rgba(255, 255, 255, 0) 100%);
 	}
 </style>
