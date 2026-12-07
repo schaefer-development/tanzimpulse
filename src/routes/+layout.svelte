@@ -112,7 +112,7 @@
 						Jetzt Angebote entdecken
 					</a>
 
-					<div class="badge absolute right-[4vw] bottom-0 aspect-square w-24 md:w-32 lg:w-48"></div>
+					<div class="badge absolute right-[4vw] bottom-0 aspect-square w-24 md:w-32 lg:w-48" style:background-image={`url('${asset('/images/badge.svg')}')`}></div>
 				</div>
 			</div>
 		{/if}
@@ -130,7 +130,7 @@
 
 <style>
 	.badge {
-		background-image: url('badge.svg');
+
 		background-size: cover;
 		transform: rotate(9deg);
 	}
