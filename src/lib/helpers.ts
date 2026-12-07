@@ -22,8 +22,20 @@ export const gql = String.raw;
 
 export const graphQLError = { message: 'GraphQL Fehler' };
 
-export function getDataGiveString(incomingData: Record<string, unknown>) {
-	// Prevent CMS text containing </script> from breaking out of the JSON-LD script element.
-	const json = JSON.stringify(incomingData).replaceAll('<', '\\u003c');
-	return `<script type="application/ld+json">${json}</script>`;
+function eventDateTime(value: Date | string | null | undefined) {
+	return value instanceof Date ? (value.toJSON() ?? undefined) : (value ?? undefined);
+}
+
+export function getSeminarEventData(seminar: Seminar) {
+	return {
+		name: seminar.titel,
+		startDate: eventDateTime(seminar.datum),
+		endDate: eventDateTime(seminar.endOfEvent),
+		venueAddress: seminar.veranstaltungsort?.adresse,
+		imageUrl: seminar.bild?.medium,
+		description: seminar.kurzbeschreibung,
+		bookingUrl: `https://tanzimpulse.de/${seminar.format}/${seminar.url}`,
+		price: seminar.preis?.toString(),
+		performerName: seminar.referenten.map((referent) => referent.name).join(', ')
+	};
 }
