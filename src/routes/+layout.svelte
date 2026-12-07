@@ -93,20 +93,7 @@
 
 				<div class="relative flex min-h-[70vh] flex-col">
 					<!-- Logo-Bereich -->
-					<div class="flex min-h-[9rem] items-center justify-between px-6 py-6 sm:px-12">
-						<div class="flex flex-col items-center gap-2 text-white">
-							<div class="logo_ti relative w-36">
-								<Logo />
-							</div>
-							<span class="text-sm">Tanzimpulse bei interKultur</span>
-						</div>
-
-						<img
-							class="logo_ik h-auto w-38"
-							src={asset('/images/logo_ik_weiss.png')}
-							alt="Logo interKultur Bonn"
-						/>
-					</div>
+			
 
 					<!-- Typografie und CTA -->
 					<div class="flex grow flex-col items-center justify-end px-6 pt-4 pb-16">
