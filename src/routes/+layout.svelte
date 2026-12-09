@@ -1,15 +1,32 @@
 <script lang="ts">
 	import Logo from '$lib/components/Logo/Logo.svelte';
+	import Header from '$lib/components/Header/Header.svelte';
+	import Footer from '$lib/components/Footer/Footer.svelte';
+
 	import '@fontsource/poppins/200.css';
 	import '@fontsource/poppins/400.css';
 	import '@fontsource/poppins/700.css';
 	import '@fontsource/poppins/800.css';
-	import Header from '$lib/components/Header/Header.svelte';
-	import Footer from '$lib/components/Footer/Footer.svelte';
+
 	import '../app.css';
-	import { base } from '$app/paths';
+
+	import { asset, base } from '$app/paths';
+	import { page } from '$app/state';
 
 	let { children } = $props();
+
+	let isHomepage = $derived(page.route.id === '/');
+
+	function scrollToContent(event: MouseEvent) {
+		event.preventDefault();
+
+		document.getElementById('CONTENT')?.scrollIntoView({
+			behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+				? 'instant'
+				: 'smooth',
+			block: 'start'
+		});
+	}
 </script>
 
 <svelte:head>
@@ -36,71 +53,73 @@
 	<meta name="theme-color" content="#ffffff" />
 </svelte:head>
 
-<div class="flex min-h-screen flex-col justify-between">
+<!-- Layout -->
+<div class="flex min-h-screen flex-col">
 	<Header />
 
-	<main class="relative top-0 mb-auto h-auto bg-neutral-100">
-		<div id="BUBBLES" class="absolute z-0 h-full w-full overflow-hidden opacity-30">
-			<img src="{base}/images/bg.svg" alt="" />
+	<main class="relative isolate grow bg-neutral-100">
+		<!-- Dekorativer Seitenhintergrund -->
+		<div
+			id="BUBBLES"
+			class="pointer-events-none absolute inset-0 z-0 overflow-hidden opacity-30"
+			aria-hidden="true"
+		>
+			<img src={asset('/images/bg.svg')} alt="" />
 		</div>
 
-		<div id="LOGO" class="bg-white pt-14 pb-48">
-			<div
-				class="relative z-10 container mx-auto flex flex-col items-center justify-center px-0 md:px-6"
-			>
+		<!-- Hero: nur auf der Startseite -->
+		{#if isHomepage}
+			<div class="bg_start h-auto w-full">
 				<div
-					class="relative z-10 container mx-auto flex flex-col items-center gap-x-24 gap-y-10 px-0 md:flex-row md:px-6"
+					class="relative isolate z-10 mx-auto flex w-full max-w-[1490px] flex-col items-center justify-center overflow-hidden py-12 xl:py-24"
 				>
-					<div class="flex aspect-video w-6/12 flex-col items-center justify-center gap-y-6">
-						<a
-							href="{base}/"
-							class="text-ti_blue_mat flex aspect-video w-6/12 max-w-[800px] min-w-[200px] grow items-center"
-						>
-							<img src="{base}/images/logo_ik.png" alt="Logo interKultur Bonn" />
-						</a>
-
-						<a href="{base}/" class="flex h-14 w-full flex-col items-center">
-							<span class="text-center font-bold text-[#905ab7] lg:text-2xl">
-								interKultur Bonn
-							</span>
-						</a>
-					</div>
-
-					<div class="flex aspect-video w-6/12 flex-col items-center justify-center gap-y-6">
-						<a
-							href="{base}/"
-							class="text-ti_blue_mat flex aspect-video w-6/12 max-w-[800px] min-w-[200px] grow items-center"
-						>
-							<div class="h-auto w-10/12">
-								<Logo />
-							</div>
-						</a>
-
-						<a href="{base}/" class="flex h-auto w-full flex-col">
-							<span class="text-ti_blue_mat text-center font-bold lg:text-2xl">
-								Tanzimpulse bei interKultur
-							</span>
-							<br />
-							<span class="text-ti_blue_mat text-center tracking-wide uppercase">
-								Tanzpädagogik – Zusatzausbildung und Fortbildung
-							</span>
-						</a>
-					</div>
-				</div>
-
-				<div class="flex flex-col items-center justify-center pt-6 text-center lg:text-xl">
-					<span class="block tracking-wider uppercase"
-						>staatlich anerkannte Einrichtung der Weiterbildung</span
+					<h1
+						class="  text-ti_blue_mat flex flex-col text-center
+						text-2xl font-bold
+						
+					
+						tracking-wide
+						md:text-3xl/7
+						 lg:text-4xl/9
+						 xl:text-5xl/12"
 					>
-					<span class="text-sm opacity-60"
-						>Alle Angebote der Tanzimpulse sind für Multiplikatoren und Tanzbegeisterte offen!</span
+						<span class="block uppercase">Tanzpädagogik</span>
+					</h1>
+
+					<h2
+						class="text-ti_blue_mat 3xl:flex-row
+						flex
+						flex-col
+						 gap-x-2
+						 pt-2
+						 pb-6 text-center text-lg/5 md:text-2xl/7 lg:text-3xl/9 xl:text-4xl/10"
 					>
+						<span class="relative font-normal">Ob beruflich oder privat – </span>
+						<span class="relative font-normal">mach einen Schritt nach vorn!</span>
+					</h2>
+
+					<a
+						class="bg-ti_blue_accent hover:text-ti_blue_accent
+						hover:border-ti_blue_accent relative inline-block
+						w-fit rounded-full border-2 border-white
+						px-4 py-3 text-center text-xs/4 font-bold tracking-widest
+						text-white uppercase transition-all duration-300
+						ease-in-out hover:bg-white
+						lg:px-8 lg:py-5 lg:text-base/4"
+						href="#CONTENT"
+						onclick={scrollToContent}
+					>
+						Jetzt Angebote entdecken
+					</a>
+
+					<div class="badge absolute right-[4vw] bottom-0 aspect-square w-24 md:w-32 lg:w-48" style:background-image={`url('${asset('/images/badge.svg')}')`}></div>
 				</div>
 			</div>
-		</div>
+		{/if}
 
-		<div id="CONTENT">
-			<div class="relative container mx-auto -mt-32 mb-20 px-2 lg:px-6">
+		<!-- Seiteninhalt -->
+		<div id="CONTENT" class="relative z-10 scroll-mt-18">
+			<div class="container mx-auto mb-20 px-2 py-16 lg:px-6">
 				{@render children()}
 			</div>
 		</div>
@@ -108,3 +127,16 @@
 
 	<Footer />
 </div>
+
+<style>
+	.badge {
+
+		background-size: cover;
+		transform: rotate(9deg);
+	}
+
+	.bg_start {
+		background: #ffffff;
+		background: linear-gradient(-180deg, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0) 100%);
+	}
+</style>
