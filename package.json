@@ -51,8 +51,5 @@
 	"dependencies": {
 		"@fontsource/poppins": "^5.2.7",
 		"hcaptcha": "^0.2.0"
-	},
-	"overrides": {
-		"htmlparser2": "10.0.0"
 	}
 }
