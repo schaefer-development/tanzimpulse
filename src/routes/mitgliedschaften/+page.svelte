@@ -1,6 +1,5 @@
-<script context="module" lang="ts">
-	import { base } from '$app/paths';
-	import DefaultCard from '$lib/components/DefaultCard/DefaultCard.svelte';
+<script lang="ts">
+	import DefaultCard from '#lib/components/DefaultCard/DefaultCard.svelte';
 </script>
 
 <svelte:head>
@@ -15,8 +14,11 @@
 
 				<ul class="mb-4 py-4">
 					<li>
-						<a class="hyperlink" href="http://www.lag-tanz-nrw.de/" rel="noopener noreferrer" target="_blank"
-							>Landesarbeitsgemeinschaft Tanz NRW</a
+						<a
+							class="hyperlink"
+							href="http://www.lag-tanz-nrw.de/"
+							rel="noopener noreferrer"
+							target="_blank">Landesarbeitsgemeinschaft Tanz NRW</a
 						>
 					</li>
 					<li>

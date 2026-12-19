@@ -1,5 +1,5 @@
-import { SITEMAP } from '$lib/graphql/queries';
-import { api } from '$lib/graphql/api';
+import { SITEMAP } from '#lib/graphql/queries';
+import { api } from '#lib/graphql/api';
 import type { RequestHandler } from './$types';
 
 const now = new Date().toISOString();
@@ -11,11 +11,9 @@ export const GET: RequestHandler = async ({ url }) => {
 		.map((file) => file.replace('/src/routes', '').replace('/+page.svelte', ''))
 		.filter((path) => !path.includes('[')); // Dynamische Routen ausschließen
 
-	let seminare: Seminar[] = [];
-
 	const today = new Date().toISOString();
 	const body = await api(SITEMAP, { today });
-	seminare = body.data.seminare;
+	const seminare: Seminar[] = body.data.seminare;
 
 	const pluralization = {
 		ausbildung: 'ausbildungen',
