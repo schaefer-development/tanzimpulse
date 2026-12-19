@@ -5,8 +5,7 @@ import { api } from '$lib/graphql/api';
 import { SEMINAR } from '$lib/graphql/queries';
 import { dev } from '$app/environment';
 import { overbooked } from '$lib/helpers';
-import * as SMTPTransport from 'nodemailer/lib/smtp-transport';
-import nodemailer from 'nodemailer';
+import nodemailer, { type SMTPTransportOptions } from 'nodemailer';
 import { waitingListMessage, registrationMessage } from '$lib/mail';
 import sanitizeHtml from 'sanitize-html';
 import { SMTP_HOST, SMTP_PORT, SMTP_USERNAME, SMTP_PASSWORD, HCAPTCHA_SECRET } from '$lib/env';
@@ -24,7 +23,7 @@ export const load: PageServerLoad = async ({ params }) => {
 	return { seminar };
 };
 
-const transportOptions: SMTPTransport.Options = {
+const transportOptions: SMTPTransportOptions = {
 	host: SMTP_HOST,
 	port: parseInt(SMTP_PORT),
 	auth: {
