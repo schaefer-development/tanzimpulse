@@ -15,9 +15,7 @@
 	import { errorPageMetadata, headTags, SITE_NAME } from '#lib/seo';
 
 	let { children } = $props();
-	let seo = $derived(
-		headTags(page.url.pathname, page.status >= 400 ? errorPageMetadata : page.data.seo)
-	);
+	let seo = $derived(headTags(page.url.pathname, page.error ? errorPageMetadata : page.data.seo));
 </script>
 
 <svelte:head>
@@ -37,7 +35,7 @@
 	<meta name="twitter:description" content={seo.description} />
 	<meta name="twitter:image" content={seo.image} />
 	<meta name="twitter:image:alt" content={seo.imageAlt} />
-	{#if page.status >= 400}
+	{#if page.error}
 		<meta name="robots" content="noindex, follow" />
 	{/if}
 
