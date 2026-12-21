@@ -1,7 +1,7 @@
 export const SITE_URL = 'https://tanzimpulse.de';
 export const SITE_NAME = 'Tanzimpulse bei interKultur';
 
-const DEFAULT_IMAGE = '/images/startpage/ausbildungen25.jpg';
+const DEFAULT_IMAGE = '/images/startpage/workshops.jpg';
 const DEFAULT_IMAGE_ALT = 'Tanzpädagogik bei Tanzimpulse';
 
 export type PageMetadata = {
