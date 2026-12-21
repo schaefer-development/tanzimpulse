@@ -1,10 +1,9 @@
 import type { Actions } from './$types';
 import type { PageServerLoad } from './$types';
 import { error, fail, redirect } from '@sveltejs/kit';
-import { resolve } from '$app/paths';
 import { api } from '#lib/graphql/api';
 import { SEMINAR } from '#lib/graphql/queries';
-import { seminarMetadata } from '#lib/seo';
+import { seminarMetadata, seminarPath } from '#lib/seo';
 import { DEV } from 'esm-env';
 import { overbooked } from '#lib/helpers';
 import nodemailer, { type SMTPTransportOptions } from 'nodemailer';
@@ -22,13 +21,7 @@ export const load: PageServerLoad = async ({ params, url: requestUrl }) => {
 		error(404, 'Seminar nicht gefunden');
 	}
 	if (params.seminarFormat !== seminar.format) {
-		redirect(
-			308,
-			resolve('/[seminarFormat]/[url]', {
-				seminarFormat: seminar.format,
-				url: seminar.url
-			}) + requestUrl.search
-		);
+		redirect(308, seminarPath(seminar) + requestUrl.search);
 	}
 
 	return { seminar, seo: seminarMetadata(seminar) };
