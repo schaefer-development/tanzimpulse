@@ -1,3 +1,5 @@
+<h1 class="ti_headline_blue_bold mb-8">Tanzprojekte und Videos</h1>
+
 <h2 class="ti_headline_blue_bold mb-8 text-center">Tanzprojekte und Videos</h2>
 
 <section>

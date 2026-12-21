@@ -68,7 +68,7 @@ type Seminar = {
 	maximaleAnzahlTeilnehmer?: number;
 	teilnehmer: Teilnehmer[];
 	kategorien: Kategorie[];
-	veranstaltungsort: Veranstaltungsort;
+	veranstaltungsort: Veranstaltungsort | null;
 	format: 'ausbildung' | 'workshop';
 	referenten: Referent[];
 	bild?: Bild;
