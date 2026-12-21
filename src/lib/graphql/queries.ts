@@ -60,7 +60,7 @@ export const SEMINARE = gql`
 	${seminarFragment}
 
 	query ($seminarFormat: SeminarFormat!, $today: DateTime!) {
-		seminare(orderBy: datum_ASC, where: { format: $seminarFormat, datum_gte: $today }) {
+		seminare(orderBy: datum_ASC, where: { format: $seminarFormat, endOfEvent_gte: $today }) {
 			...seminarFragment
 			kategorien {
 				id
@@ -77,7 +77,7 @@ export const SITEMAP = gql`
 	${seminarFragment}
 
 	query ($today: DateTime!) {
-		seminare(orderBy: datum_ASC, where: { datum_gte: $today }) {
+		seminare(orderBy: datum_ASC, where: { endOfEvent_gte: $today }) {
 			...seminarFragment
 		}
 	}
