@@ -75,11 +75,11 @@ export const SEMINARE = gql`
 `;
 
 export const SITEMAP = gql`
-	${seminarFragment}
-
 	query ($today: DateTime!) {
 		seminare(orderBy: datum_ASC, where: { endOfEvent_gte: $today }) {
-			...seminarFragment
+			url
+			format
+			updatedAt
 		}
 	}
 `;
