@@ -1,5 +1,6 @@
 <script lang="ts">
-	import { resolve } from '$app/paths';
+	import Logo from '#lib/components/Logo/Logo.svelte';
+	import { asset, resolve } from '$app/paths';
 
 	let open = $state(false);
 
@@ -9,8 +10,22 @@
 </script>
 
 <header class="bg-ti_blue_mat sticky top-0 z-50 shadow-xl">
-	<nav class="container mx-auto flex w-full flex-wrap items-center justify-end px-6 py-4">
-		<div class="block">
+	<nav class="container mx-auto flex h-18 w-full items-center px-4 sm:px-6">
+		<div class="flex min-w-0 items-center gap-6 text-white md:gap-8">
+			<a href={resolve('/')} aria-label="Tanzimpulse – Startseite" class="w-20 shrink-0 sm:w-24">
+				<Logo />
+			</a>
+			<span class="hidden text-xs tracking-widest uppercase md:inline-block"
+				>Tanzimpulse bei interKultur</span
+			>
+			<img
+				class="h-7 w-auto sm:h-9"
+				src={asset('images/logo_ik_weiss.png')}
+				alt="Logo interKultur Bonn"
+			/>
+		</div>
+
+		<div class="ml-auto flex shrink-0 items-center">
 			<button
 				type="button"
 				onclick={toggleMenu}
