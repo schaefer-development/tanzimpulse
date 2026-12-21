@@ -12,10 +12,12 @@
 
 	import { asset, resolve } from '$app/paths';
 	import { page } from '$app/state';
-	import { pageMetadata, SITE_NAME } from '#lib/seo';
+	import { errorPageMetadata, headTags, SITE_NAME } from '#lib/seo';
 
 	let { children } = $props();
-	let seo = $derived(pageMetadata(page.url.pathname, page.data.seminar));
+	let seo = $derived(
+		headTags(page.url.pathname, page.status >= 400 ? errorPageMetadata : page.data.seo)
+	);
 </script>
 
 <svelte:head>

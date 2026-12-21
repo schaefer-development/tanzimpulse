@@ -22,5 +22,12 @@ export const load: PageServerLoad = async ({ url }) => {
 		s.kategorien = s.kategorien.map(addTransientSelected(selectedKategorieIds));
 	});
 
-	return { seminare };
+	return {
+		seminare,
+		seo: {
+			title: 'Ausbildungen in Tanzpädagogik | Tanzimpulse',
+			description:
+				'Werde Tanzpädagogin oder Tanzpädagoge: Entdecke die berufsbegleitenden Ausbildungen, Grundstufen und Aufbaustufen von Tanzimpulse.'
+		}
+	};
 };

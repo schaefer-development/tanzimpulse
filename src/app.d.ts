@@ -5,7 +5,7 @@ declare global {
 		// interface Error {}
 		// interface Locals {}
 		interface PageData {
-			seminar?: Seminar;
+			seo: import('./lib/seo').PageMetadata;
 		}
 		// interface PageState {}
 		// interface Platform {}

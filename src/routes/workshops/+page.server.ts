@@ -16,5 +16,13 @@ export const load: PageServerLoad = async ({ url }) => {
 		s.kategorien = s.kategorien.map(addTransientSelected(selectedKategorieIds));
 	});
 
-	return { seminare };
+	return {
+		seminare,
+		seo: {
+			title: 'Workshops & Fortbildungen in Tanzpädagogik | Tanzimpulse',
+			description:
+				'Neue Impulse für deine tanzpädagogische Praxis: Workshops und Fortbildungen für die Arbeit mit Kindern, Jugendlichen und Erwachsenen. Jetzt Termine entdecken.',
+			image: '/images/startpage/workshops25.jpg'
+		}
+	};
 };
