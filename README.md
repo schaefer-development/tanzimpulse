@@ -42,8 +42,10 @@ You can preview the production build with `npm run preview`.
 Each page returns its title and description as `seo` from its own load function
 (`+page.ts` or `+page.server.ts`); seminar pages derive them from the CMS. The root layout
 renders them as HTML metadata, including canonical URLs and social previews. The public site
-URL and default preview image live in `src/lib/seo.ts`. Seminar URLs use `/workshop/<slug>` or `/ausbildung/<slug>`; other prefixes
-redirect permanently to the matching URL.
+URL and default preview image live in `src/lib/seo.ts`.
+
+Seminar URLs use `/workshop/<slug>` or `/ausbildung/<slug>`, matching the seminar's format in
+the CMS; any other prefix responds with 404.
 
 The sitemap includes static pages and seminars that have not ended. Its seminar modification
 dates come from the CMS; static pages omit `lastmod` when no reliable date is available.

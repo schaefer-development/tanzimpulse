@@ -1,7 +1,6 @@
 import type { Actions } from './$types';
 import type { PageServerLoad } from './$types';
-import { error, fail, redirect } from '@sveltejs/kit';
-import { resolve } from '$app/paths';
+import { error, fail } from '@sveltejs/kit';
 import { api } from '#lib/graphql/api';
 import { SEMINAR } from '#lib/graphql/queries';
 import { seminarMetadata } from '#lib/seo';
@@ -14,21 +13,12 @@ import { SMTP_HOST, SMTP_PORT, SMTP_USERNAME, SMTP_PASSWORD, HCAPTCHA_SECRET } f
 import { UPSERT_TEILNEHMER, PUBLISH_TEILNEHMER } from '#lib/graphql/mutations';
 import { verify } from 'hcaptcha';
 
-export const load: PageServerLoad = async ({ params, url: requestUrl }) => {
+export const load: PageServerLoad = async ({ params }) => {
 	const { url } = params;
 	const body = await api(SEMINAR, { url });
 	const seminar: Seminar = body.data.seminar;
-	if (!seminar) {
+	if (!seminar || seminar.format !== params.seminarFormat) {
 		error(404, 'Seminar nicht gefunden');
-	}
-	if (params.seminarFormat !== seminar.format) {
-		redirect(
-			308,
-			resolve('/[seminarFormat]/[url]', {
-				seminarFormat: seminar.format,
-				url: seminar.url
-			}) + requestUrl.search
-		);
 	}
 
 	return { seminar, seo: seminarMetadata(seminar) };
