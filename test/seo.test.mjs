@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { canonicalUrl, pageMetadata, seminarPath } from '../src/lib/seo.ts';
+import { canonicalUrl, headTags, seminarMetadata, seminarPath } from '../src/lib/seo.ts';
 import { createSitemap } from '../src/lib/sitemap.ts';
 
 /** @type {Seminar} */
@@ -32,7 +32,7 @@ const seminar = {
 };
 
 test('Seminar-Metadaten verwenden unabhängig vom aufgerufenen Präfix dieselbe kanonische URL', () => {
-	const metadata = pageMetadata('/workshops/tanz-und-bewegung', seminar);
+	const metadata = headTags('/workshops/tanz-und-bewegung', seminarMetadata(seminar));
 	assert.equal(metadata.canonical, 'https://tanzimpulse.de/workshop/tanz-und-bewegung');
 	assert.equal(metadata.description, seminar.kurzbeschreibung);
 	assert.equal(metadata.image, 'https://example.org/original.jpg');
@@ -42,7 +42,6 @@ test('Seminar-Metadaten verwenden unabhängig vom aufgerufenen Präfix dieselbe 
 		'/ausbildung/Tanz%20%26%20Bewegung'
 	);
 	assert.equal(canonicalUrl('/workshops/'), 'https://tanzimpulse.de/workshops');
-	assert.notEqual(pageMetadata('/workshops').description, pageMetadata('/').description);
 });
 
 test('Sitemap enthält die Startseite, eindeutige URLs, XML-Escaping und ausschließlich echte Änderungsdaten', () => {

@@ -39,15 +39,17 @@ You can preview the production build with `npm run preview`.
 
 ## SEO
 
-Page titles, descriptions and the public site URL are maintained in `src/lib/seo.ts`. The root layout renders these as HTML metadata, including canonical URLs and
-social previews. Seminar URLs use `/workshop/<slug>` or `/ausbildung/<slug>`; other prefixes
+Each page returns its title and description as `seo` from its own load function
+(`+page.ts` or `+page.server.ts`); seminar pages derive them from the CMS. The root layout
+renders them as HTML metadata, including canonical URLs and social previews. The public site
+URL and default preview image live in `src/lib/seo.ts`. Seminar URLs use `/workshop/<slug>` or `/ausbildung/<slug>`; other prefixes
 redirect permanently to the matching URL.
 
 The sitemap includes static pages and seminars that have not ended. Its seminar modification
 dates come from the CMS; static pages omit `lastmod` when no reliable date is available.
 
-Run `npm test` for the URL and sitemap regression tests, followed by
-`npm run lint` and `npm run check`.
+`npm run build` runs `npm run check` and `npm test` first, so a page without `seo` metadata
+fails the build. Run `npm run lint` separately.
 
 ## Dependency updates
 
