@@ -1,4 +1,4 @@
-<h2 class="ti_headline_blue_bold mb-8 text-center">Tanzprojekte und Videos</h2>
+<h1 class="ti_headline_blue_bold mb-8 text-center">Tanzprojekte und Videos</h1>
 
 <section>
 	<div class="container flex flex-col">

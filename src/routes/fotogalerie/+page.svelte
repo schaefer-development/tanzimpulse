@@ -2,7 +2,7 @@
 	import Fotogallery from '#lib/components/Fotogallery/Fotogallery.svelte';
 </script>
 
-<h2 class="ti_headline_blue_bold mb-8 text-center">Fotogalerie</h2>
+<h1 class="ti_headline_blue_bold mb-8 text-center">Fotogalerie</h1>
 
 <section>
 	<div class="container">
