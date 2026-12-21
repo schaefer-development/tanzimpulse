@@ -41,6 +41,7 @@ type Teilnehmer = {
 type Bild = {
 	fileName: string;
 	medium: string;
+	original?: string;
 };
 
 type Referent = {

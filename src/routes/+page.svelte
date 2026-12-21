@@ -10,10 +10,6 @@
 	const motivWorkshopsWebp = asset('images/startpage/workshops26.webp');
 </script>
 
-<svelte:head>
-	<title>Start | Tanzimpulse</title>
-</svelte:head>
-
 <section class="relative grid grid-cols-1 gap-12 pb-12 lg:grid-cols-2">
 	<div class="cardWrap grow">
 		<div class="bg-ti_blue_mat shadow-xl transition duration-300 ease-in-out">

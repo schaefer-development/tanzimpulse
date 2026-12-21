@@ -8,6 +8,7 @@ export const seminarFragment = gql`
 		datum
 		endOfEvent
 		bild {
+			original: url
 			medium: url(transformation: { image: { resize: { width: 480 } } })
 			fileName
 			height
