@@ -3,6 +3,7 @@ import type { PageServerLoad } from './$types';
 import { error, fail } from '@sveltejs/kit';
 import { api } from '#lib/graphql/api';
 import { SEMINAR } from '#lib/graphql/queries';
+import { seminarMetadata } from '#lib/seo';
 import { DEV } from 'esm-env';
 import { overbooked } from '#lib/helpers';
 import nodemailer, { type SMTPTransportOptions } from 'nodemailer';
@@ -20,7 +21,7 @@ export const load: PageServerLoad = async ({ params }) => {
 		error(404, 'Seminar nicht gefunden');
 	}
 
-	return { seminar };
+	return { seminar, seo: seminarMetadata(seminar) };
 };
 
 const transportOptions: SMTPTransportOptions = {

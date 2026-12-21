@@ -3,10 +3,6 @@
 	import DefaultCard from '#lib/components/DefaultCard/DefaultCard.svelte';
 </script>
 
-<svelte:head>
-	<title>Team</title>
-</svelte:head>
-
 <section>
 	<div class="container flex flex-col">
 		<div class="grid grid-cols-1 gap-10">

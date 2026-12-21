@@ -7,9 +7,5 @@
 	let seminar = $derived(data.seminar);
 </script>
 
-<svelte:head>
-	<title>{seminar.titel}</title>
-</svelte:head>
-
 <SeminarStructuredData {seminar} />
 <SeminarAnmeldung {seminar} />

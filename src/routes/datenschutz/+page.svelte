@@ -2,10 +2,6 @@
 	import DefaultCard from '#lib/components/DefaultCard/DefaultCard.svelte';
 </script>
 
-<svelte:head>
-	<title>Datenschutz</title>
-</svelte:head>
-
 <section>
 	<div class="container">
 		<div class="grid grid-cols-1 gap-10 lg:grid-cols-2">

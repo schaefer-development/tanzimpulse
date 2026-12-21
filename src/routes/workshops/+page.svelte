@@ -6,10 +6,6 @@
 	let { data }: PageProps = $props();
 </script>
 
-<svelte:head>
-	<title>Workshops</title>
-</svelte:head>
-
 <section>
 	<div class="container flex flex-col">
 		<div class="flex w-full lg:w-1/2">
