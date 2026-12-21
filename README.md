@@ -37,6 +37,18 @@ You can preview the production build with `npm run preview`.
 
 > To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
 
+## SEO
+
+Page titles, descriptions and the public site URL are maintained in `src/lib/seo.ts`. The root layout renders these as HTML metadata, including canonical URLs and
+social previews. Seminar URLs use `/workshop/<slug>` or `/ausbildung/<slug>`; other prefixes
+redirect permanently to the matching URL.
+
+The sitemap includes static pages and seminars that have not ended. Its seminar modification
+dates come from the CMS; static pages omit `lastmod` when no reliable date is available.
+
+Run `npm test` for the URL and sitemap regression tests, followed by
+`npm run lint` and `npm run check`.
+
 ## Dependency updates
 
 `ncu` respects installed peer dependencies through `.ncurc.cjs`. TypeScript major upgrades
