@@ -17,6 +17,16 @@ export function addTransientSelected(selectedIds?: string[]) {
 		: (kategorie: Kategorie) => ({ ...kategorie, selected: true });
 }
 
+export function filterByKategorien<T extends Pick<Seminar, 'kategorien'>>(
+	seminare: T[],
+	kategorien: Kategorie[]
+) {
+	const selected = kategorien.filter((k) => k.selected);
+	if (selected.length === 0 || selected.length === kategorien.length) return seminare;
+	const selectedIds = selected.map((k) => k.id);
+	return seminare.filter((s) => s.kategorien.some((k) => selectedIds.includes(k.id)));
+}
+
 // A little silly, but offers graphQL syntax highlighting in the editor
 export const gql = String.raw;
 
