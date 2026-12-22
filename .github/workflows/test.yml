@@ -1,0 +1,88 @@
+name: Test
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  LAMBDA_IMAGE: public.ecr.aws/lambda/nodejs:24
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    services:
+      mailpit:
+        image: axllent/mailpit:v1.35.1
+        env:
+          MP_SMTP_AUTH_ACCEPT_ANY: 1
+          MP_SMTP_AUTH_ALLOW_INSECURE: 1
+        ports:
+          - 1025:1025
+          - 8025:8025
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Start mock CMS
+        run: node test/e2e/mock-cms.mjs &
+
+      - name: Check, test and build
+        run: npm run build
+        env:
+          VITE_GRAPHCMS_ENDPOINT: http://127.0.0.1:4000
+          VITE_SMTP_HOST: 127.0.0.1
+          VITE_SMTP_PORT: 1025
+          VITE_SMTP_USERNAME: test
+          VITE_SMTP_PASSWORD: test
+          VITE_HCAPTCHA_SITEKEY: 10000000-ffff-ffff-ffff-000000000001
+          VITE_HCAPTCHA_SECRET: '0x0000000000000000000000000000000000000000'
+
+      - name: Package the function like Netlify does
+        run: npx --yes @netlify/zip-it-and-ship-it@16.9.2 --archive-format none .netlify/v1/functions "$RUNNER_TEMP/functions"
+
+      - name: Pull the AWS Lambda image
+        run: docker pull "$LAMBDA_IMAGE"
+
+      - name: Start the function on AWS Lambda
+        id: lambda
+        run: |
+          docker run --detach --name lambda --network host \
+            --volume "$RUNNER_TEMP/functions/sveltekit-render:/var/task:ro" \
+            "$LAMBDA_IMAGE" ___netlify-entry-point.handler
+          timeout 30 bash -c 'until nc -z 127.0.0.1 8080; do sleep 0.2; done'
+
+      - name: Wait for hCaptcha
+        run: |
+          curl --fail --silent --show-error --max-time 10 \
+            --retry 5 --retry-delay 10 --retry-all-errors \
+            --data secret=0x0000000000000000000000000000000000000000 \
+            --data response=10000000-aaaa-bbbb-cccc-000000000001 \
+            https://hcaptcha.com/siteverify
+
+      - name: Run end-to-end tests
+        run: npm run test:e2e
+
+      - name: Show Lambda logs
+        if: failure() && steps.lambda.outcome != 'skipped'
+        run: docker logs lambda
