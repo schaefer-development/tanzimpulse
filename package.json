@@ -5,6 +5,13 @@
 	"engines": {
 		"node": ">=24"
 	},
+	"devEngines": {
+		"runtime": {
+			"name": "node",
+			"version": "^24.22.3",
+			"onFail": "error"
+		}
+	},
 	"type": "module",
 	"imports": {
 		"#lib/mail": "./src/lib/mail/index.ts",

@@ -51,6 +51,13 @@ dates come from the CMS; static pages omit `lastmod` when no reliable date is av
 `npm run build` runs `npm run check` and `npm test` first, so a page without `seo` metadata
 fails the build. Run `npm run lint` separately.
 
+## Matching the Netlify runtime
+
+Netlify Functions run on AWS Lambda, which starts Node.js with `require()` of ES modules
+disabled. `.npmrc` sets the same flags for every npm script, so use `npm run dev` rather than
+`npx vite dev`. npm refuses to run with a Node.js version that does not match `devEngines` in
+`package.json`; `mise install` installs the pinned one.
+
 ## Dependency updates
 
 `ncu` respects installed peer dependencies through `.ncurc.cjs`. TypeScript major upgrades
