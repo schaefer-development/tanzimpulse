@@ -11,10 +11,7 @@ const mailpit = 'http://127.0.0.1:8025/api/v1/search';
 const seminarPath = `/workshop/${seminar.url}`;
 
 // https://docs.hcaptcha.com/#integration-testing-test-keys
-const hcaptcha = {
-	secret: '0x0000000000000000000000000000000000000000',
-	response: '10000000-aaaa-bbbb-cccc-000000000001'
-};
+const hcaptchaTestResponse = '10000000-aaaa-bbbb-cccc-000000000001';
 
 /**
  * @param {string} path
@@ -45,7 +42,7 @@ const request = async (path, { method = 'GET', headers = {}, body = '' } = {}) =
  * @param {string} email
  * @param {{ url?: string, captchaResponse?: string }} [options]
  */
-const register = (email, { url = seminar.url, captchaResponse = hcaptcha.response } = {}) =>
+const register = (email, { url = seminar.url, captchaResponse = hcaptchaTestResponse } = {}) =>
 	request(`/workshop/${url}`, {
 		method: 'POST',
 		headers: { origin, 'content-type': 'application/x-www-form-urlencoded' },
@@ -77,23 +74,6 @@ const receivedMails = async (email) => {
 	const { messages } = await (await fetch(`${mailpit}?${query}`)).json();
 	return messages;
 };
-
-const hcaptchaIsAvailable = async () => {
-	try {
-		const response = await fetch('https://hcaptcha.com/siteverify', {
-			method: 'POST',
-			body: new URLSearchParams(hcaptcha),
-			signal: AbortSignal.timeout(5000)
-		});
-		return response.ok;
-	} catch {
-		return false;
-	}
-};
-const skip = (await hcaptchaIsAvailable()) ? false : 'hCaptcha is not available';
-if (skip && process.env.GITHUB_ACTIONS) {
-	console.log(`::warning::Registration tests skipped: ${skip}`);
-}
 
 test('Lambda runs the pinned Node.js major version', async () => {
 	const { headers } = await request(seminarPath);
@@ -133,7 +113,7 @@ test('an unknown seminar responds with 404', async () => {
 	assert.equal((await request('/workshop/unknown')).status, 404);
 });
 
-test('a registration is sanitized, stored, published and confirmed by mail', { skip }, async () => {
+test('a registration is sanitized, stored, published and confirmed by mail', async () => {
 	const email = `${randomUUID()}@example.org`;
 	assert.equal((await register(email)).status, 200);
 
@@ -161,26 +141,18 @@ test('a registration is sanitized, stored, published and confirmed by mail', { s
 	assert.equal(mails[0].Subject, 'Anmeldung zum Seminar');
 });
 
-test(
-	'a registration with a rejected captcha is neither stored nor confirmed',
-	{ skip },
-	async () => {
-		const email = `${randomUUID()}@example.org`;
-		assert.equal((await register(email, { captchaResponse: 'invalid' })).status, 400);
-		assert.deepEqual(await recordedMutations(email), []);
-		assert.deepEqual(await receivedMails(email), []);
-	}
-);
+test('a registration with a rejected captcha is neither stored nor confirmed', async () => {
+	const email = `${randomUUID()}@example.org`;
+	assert.equal((await register(email, { captchaResponse: 'invalid' })).status, 400);
+	assert.deepEqual(await recordedMutations(email), []);
+	assert.deepEqual(await receivedMails(email), []);
+});
 
-test(
-	'a registration for a fully booked seminar is confirmed for the waiting list',
-	{ skip },
-	async () => {
-		const email = `${randomUUID()}@example.org`;
-		assert.equal((await register(email, { url: fullyBookedSeminar.url })).status, 200);
+test('a registration for a fully booked seminar is confirmed for the waiting list', async () => {
+	const email = `${randomUUID()}@example.org`;
+	assert.equal((await register(email, { url: fullyBookedSeminar.url })).status, 200);
 
-		const mails = await receivedMails(email);
-		assert.equal(mails.length, 1);
-		assert.equal(mails[0].Subject, 'Anmeldung zur Warteliste');
-	}
-);
+	const mails = await receivedMails(email);
+	assert.equal(mails.length, 1);
+	assert.equal(mails[0].Subject, 'Anmeldung zur Warteliste');
+});
