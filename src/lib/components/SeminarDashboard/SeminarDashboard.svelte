@@ -2,7 +2,7 @@
 	import SeminarDeck from '#lib/components/SeminarDeck/SeminarDeck.svelte';
 	import Kategorien from './Kategorien.svelte';
 	import VolltextSuche from './VolltextSuche.svelte';
-	import { onlyUnique } from '#lib/helpers';
+	import { filterByKategorien, onlyUnique } from '#lib/helpers';
 	import Fuse from 'fuse.js';
 
 	export let seminare: Seminar[];
@@ -18,13 +18,10 @@
 		.filter(onlyUnique);
 	let query = '';
 
-	$: gefilterteSeminare = (
-		query.trim() ? fuse.search(query.trim()).map(({ item }) => item) : seminare
-	).filter((s) => {
-		const seminarKategorieIds = s.kategorien.map((k) => k.id);
-		const kategorieIds = kategorien.filter((k) => k.selected).map((k) => k.id);
-		return seminarKategorieIds.some((id) => kategorieIds.includes(id));
-	});
+	$: gefilterteSeminare = filterByKategorien(
+		query.trim() ? fuse.search(query.trim()).map(({ item }) => item) : seminare,
+		kategorien
+	);
 </script>
 
 <div class="flex w-full flex-col items-start gap-10 lg:flex-row">
