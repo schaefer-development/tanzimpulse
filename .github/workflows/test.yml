@@ -65,6 +65,7 @@ jobs:
         run: docker pull "$LAMBDA_IMAGE"
 
       - name: Start the function on AWS Lambda
+        id: lambda
         run: |
           docker run --detach --name lambda --network host \
             --volume "$RUNNER_TEMP/functions/sveltekit-render:/var/task:ro" \
@@ -75,5 +76,5 @@ jobs:
         run: npm run test:e2e
 
       - name: Show Lambda logs
-        if: failure()
+        if: failure() && steps.lambda.outcome != 'skipped'
         run: docker logs lambda

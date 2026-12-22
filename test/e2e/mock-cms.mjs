@@ -1,5 +1,7 @@
 import { createServer } from 'node:http';
-import { seminar } from './seminar.mjs';
+import { fullyBookedSeminar, seminar } from './seminar.mjs';
+
+const seminare = [seminar, fullyBookedSeminar];
 
 /** @type {{ name: string, variables: Record<string, unknown> }[]} */
 const mutations = [];
@@ -9,16 +11,17 @@ createServer(async (request, response) => {
 	if (request.method === 'GET') return response.end(JSON.stringify(mutations));
 
 	const { query, variables } = JSON.parse(Buffer.concat(await request.toArray()).toString());
+	const requested = seminare.filter(({ url }) => url === variables?.url);
 	const mutation = query.match(/\b(?:upsert|publish)Teilnehmer\b/)?.[0];
 	if (mutation) {
 		mutations.push({ name: mutation, variables });
-		const teilnehmer = { id: 'teilnehmer', ...variables, seminare: [seminar] };
+		const teilnehmer = { id: 'teilnehmer', ...variables, seminare: requested };
 		return response.end(JSON.stringify({ data: { teilnehmer } }));
 	}
 
 	const data = {
-		seminar: variables?.url === seminar.url ? seminar : null,
-		seminare: [seminar],
+		seminar: requested[0] ?? null,
+		seminare,
 		neuigkeiten: []
 	};
 	response.end(JSON.stringify({ data }));

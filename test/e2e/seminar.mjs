@@ -18,3 +18,12 @@ export const seminar = {
 	bild: null,
 	linktovhs: null
 };
+
+export const fullyBookedSeminar = {
+	...seminar,
+	id: 'fully-booked-seminar',
+	titel: 'Fully booked workshop',
+	url: 'fully-booked-workshop',
+	maximaleAnzahlTeilnehmer: 1,
+	teilnehmer: [{ id: 'teilnehmer' }]
+};

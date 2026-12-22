@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
-import { seminar } from './seminar.mjs';
+import { fullyBookedSeminar, seminar } from './seminar.mjs';
 
 const origin = 'http://localhost';
 const lambda = 'http://127.0.0.1:8080/2015-03-31/functions/function/invocations';
@@ -43,22 +43,23 @@ const request = async (path, { method = 'GET', headers = {}, body = '' } = {}) =
 
 /**
  * @param {string} email
- * @param {string} captchaResponse
+ * @param {{ url?: string, captchaResponse?: string }} [options]
  */
-const register = (email, captchaResponse) =>
-	request(seminarPath, {
+const register = (email, { url = seminar.url, captchaResponse = hcaptcha.response } = {}) =>
+	request(`/workshop/${url}`, {
 		method: 'POST',
 		headers: { origin, 'content-type': 'application/x-www-form-urlencoded' },
 		body: new URLSearchParams({
 			email,
 			vorname: '<script>alert(1)</script>Ada',
-			nachname: 'Lovelace',
-			telefon: '0221 123',
-			strasse: 'Teststraße',
-			hausnummer: '1',
-			plz: '51069',
-			ort: 'Köln',
-			anmerkung: '',
+			nachname: '<b>Lovelace</b>',
+			telefon: '<b>0221 123</b>',
+			strasse: '<b>Teststraße</b>',
+			hausnummer: '<b>1</b>',
+			plz: '<b>51069</b>',
+			ort: '<b>Köln</b>',
+			anmerkung: '<b>Vegetarian</b>',
+			datenverarbeitung: 'on',
 			'h-captcha-response': captchaResponse
 		}).toString()
 	});
@@ -90,6 +91,9 @@ const hcaptchaIsAvailable = async () => {
 	}
 };
 const skip = (await hcaptchaIsAvailable()) ? false : 'hCaptcha is not available';
+if (skip && process.env.GITHUB_ACTIONS) {
+	console.log(`::warning::Registration tests skipped: ${skip}`);
+}
 
 test('Lambda runs the pinned Node.js major version', async () => {
 	const { headers } = await request(seminarPath);
@@ -131,12 +135,24 @@ test('an unknown seminar responds with 404', async () => {
 
 test('a registration is sanitized, stored, published and confirmed by mail', { skip }, async () => {
 	const email = `${randomUUID()}@example.org`;
-	assert.equal((await register(email, hcaptcha.response)).status, 200);
+	assert.equal((await register(email)).status, 200);
 
 	const [upsert, publish, ...others] = await recordedMutations(email);
 	assert.equal(upsert.name, 'upsertTeilnehmer');
-	assert.equal(upsert.variables.vorname, 'Ada');
-	assert.equal(upsert.variables.url, seminar.url);
+	assert.deepEqual(upsert.variables, {
+		url: seminar.url,
+		email,
+		vorname: 'Ada',
+		nachname: 'Lovelace',
+		telefon: '0221 123',
+		strasse: 'Teststraße',
+		hausnummer: '1',
+		plz: '51069',
+		ort: 'Köln',
+		anmerkung: 'Vegetarian',
+		datenverarbeitung: true,
+		newsletter: false
+	});
 	assert.equal(publish.name, 'publishTeilnehmer');
 	assert.equal(others.length, 0);
 
@@ -150,8 +166,21 @@ test(
 	{ skip },
 	async () => {
 		const email = `${randomUUID()}@example.org`;
-		assert.equal((await register(email, 'invalid')).status, 400);
+		assert.equal((await register(email, { captchaResponse: 'invalid' })).status, 400);
 		assert.deepEqual(await recordedMutations(email), []);
 		assert.deepEqual(await receivedMails(email), []);
+	}
+);
+
+test(
+	'a registration for a fully booked seminar is confirmed for the waiting list',
+	{ skip },
+	async () => {
+		const email = `${randomUUID()}@example.org`;
+		assert.equal((await register(email, { url: fullyBookedSeminar.url })).status, 200);
+
+		const mails = await receivedMails(email);
+		assert.equal(mails.length, 1);
+		assert.equal(mails[0].Subject, 'Anmeldung zur Warteliste');
 	}
 );

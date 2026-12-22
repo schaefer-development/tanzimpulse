@@ -54,17 +54,20 @@ fails the build. Run `npm run lint` separately.
 ## Matching the Netlify runtime
 
 Netlify Functions run on AWS Lambda, which starts Node.js with `require()` of ES modules
-disabled. `.npmrc` sets the same flags for every npm script, so use `npm run dev` rather than
-`npx vite dev`. npm refuses to run with a Node.js version that does not match `devEngines` in
+disabled. `.npmrc` sets the same flags for npm scripts and `npx`. It replaces `NODE_OPTIONS` from
+your environment. npm refuses to run with a Node.js version that does not match `devEngines` in
 `package.json`; `mise install` installs the pinned one.
 
 ## End-to-end tests
 
 `.github/workflows/test.yml` builds the site against a mock CMS, packages the server function
 with Netlify's bundler and starts it on the official AWS Lambda image. `npm run test:e2e` then
-requests pages and submits a registration. Mails end up in [Mailpit](https://mailpit.axllent.org),
-and hCaptcha is used with its public test keys. `npm run preview` cannot replace these tests,
-because packages missing from the deployed function are still found in the local `node_modules`.
+requests pages and submits registrations. It only talks to these running services, so to run it
+locally, follow the steps of the workflow first. Mails end up in
+[Mailpit](https://mailpit.axllent.org), and hCaptcha is used with its public test keys.
+
+`npm run preview` cannot replace these tests, because packages missing from the deployed function
+are still found in the local `node_modules`.
 
 ## Dependency updates
 
