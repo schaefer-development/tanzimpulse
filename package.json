@@ -5,6 +5,13 @@
 	"engines": {
 		"node": ">=24"
 	},
+	"devEngines": {
+		"runtime": {
+			"name": "node",
+			"version": "^24.22.3",
+			"onFail": "error"
+		}
+	},
 	"type": "module",
 	"imports": {
 		"#lib/mail": "./src/lib/mail/index.ts",
@@ -19,6 +26,7 @@
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
 		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
 		"test": "node --test test/*.test.mjs",
+		"test:e2e": "node --test test/e2e/*.test.mjs",
 		"format": "prettier --write .",
 		"lint": "prettier --check . && eslint ."
 	},
