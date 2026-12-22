@@ -6,8 +6,7 @@ import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig(({ command }) => ({
 	ssr: {
-		noExternal: command === 'build' ? true : ['sanitize-html'],
-		optimizeDeps: { include: ['sanitize-html'] }
+		noExternal: command === 'build' ? true : []
 	},
 	plugins: [
 		sveltekit({

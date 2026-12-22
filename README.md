@@ -51,12 +51,10 @@ dates come from the CMS; static pages omit `lastmod` when no reliable date is av
 `npm run build` runs `npm run check` and `npm test` first, so a page without `seo` metadata
 fails the build. Run `npm run lint` separately.
 
-## Matching the Netlify runtime
+## Node.js version
 
-Netlify Functions run on AWS Lambda, which starts Node.js with `require()` of ES modules
-disabled. `.npmrc` sets the same flags for npm scripts and `npx`. It replaces `NODE_OPTIONS` from
-your environment. npm refuses to run with a Node.js version that does not match `devEngines` in
-`package.json`; `mise install` installs the pinned one.
+npm refuses to run with a Node.js version that does not match `devEngines` in `package.json`;
+`mise install` installs the pinned one.
 
 ## End-to-end tests
 
@@ -66,8 +64,9 @@ requests pages and submits registrations. It only talks to these running service
 locally, follow the steps of the workflow first. Mails end up in
 [Mailpit](https://mailpit.axllent.org), and hCaptcha is used with its public test keys.
 
-`npm run preview` cannot replace these tests, because packages missing from the deployed function
-are still found in the local `node_modules`.
+`npm run dev` and `npm run preview` cannot replace these tests: AWS Lambda disables `require()` of
+ES modules, which a local Node.js allows, and packages missing from the deployed function are still
+found in the local `node_modules`.
 
 ## Dependency updates
 
