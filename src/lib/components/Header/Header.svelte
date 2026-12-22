@@ -1,7 +1,6 @@
 <script lang="ts">
-	import Logo from '$lib/components/Logo/Logo.svelte';
+	import Logo from '#lib/components/Logo/Logo.svelte';
 	import { asset, resolve } from '$app/paths';
-	import { page } from '$app/state';
 
 	let open = $state(false);
 
@@ -21,7 +20,7 @@
 			>
 			<img
 				class="h-7 w-auto sm:h-9"
-				src={asset('/images/logo_ik_weiss.png')}
+				src={asset('images/logo_ik_weiss.png')}
 				alt="Logo interKultur Bonn"
 			/>
 		</div>

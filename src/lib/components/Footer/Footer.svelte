@@ -1,8 +1,8 @@
 <script lang="ts">
-	import Logo from '$lib/components/Logo/Logo.svelte';
+	import Logo from '#lib/components/Logo/Logo.svelte';
 	import { asset, resolve } from '$app/paths';
 
-	const certificate = asset('/images/logo_guetesiegelverbund.png');
+	const certificate = asset('images/logo_guetesiegelverbund.png');
 	const date = new Date().getFullYear();
 </script>
 
@@ -23,7 +23,7 @@
 						<img
 							alt="Logo interKultur Bonn"
 							class="max-h-25 p-4"
-							src={asset('/images/logo_ik_weiss.png')}
+							src={asset('images/logo_ik_weiss.png')}
 						/>
 					</div>
 				</div>
@@ -60,7 +60,7 @@
 					<a
 						target="_blank"
 						rel="noopener noreferrer"
-						href={asset('/content/2809-403_Zertifikat_interKultur.pdf')}
+						href={asset('content/2809-403_Zertifikat_interKultur.pdf')}
 					>
 						<span class="block pt-12">Gütesiegelverbund Weiterbildung e.V.</span>
 						<span class="block pb-4">
@@ -96,7 +96,7 @@
 
 					<a
 						class="hover:text-ti_blue_accent transition-all duration-300 ease-in-out"
-						href={asset('/content/AGB_tanzimpulse_interkultur.pdf')}
+						href={asset('content/AGB_tanzimpulse_interkultur.pdf')}
 						target="_blank"
 						rel="noopener noreferrer">AGB</a
 					>
@@ -104,7 +104,7 @@
 
 					<a
 						class="hover:text-ti_blue_accent transition-all duration-300 ease-in-out"
-						href={asset('/content/widerrufsbelehrung_tanzimpulse_bei_interkultur.pdf')}
+						href={asset('content/widerrufsbelehrung_tanzimpulse_bei_interkultur.pdf')}
 						target="_blank"
 						rel="noopener noreferrer">Widerrufsbelehrung</a
 					>

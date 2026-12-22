@@ -1,20 +1,16 @@
 <script lang="ts">
 	import type { PageProps } from './$types';
-	import DefaultCard from '$lib/components/DefaultCard/DefaultCard.svelte';
-	import CiteGallery from '$lib/components/Cite/CiteGallery.svelte';
-	import SeminarDashboard from '$lib/components/SeminarDashboard/SeminarDashboard.svelte';
+	import DefaultCard from '#lib/components/DefaultCard/DefaultCard.svelte';
+	import CiteGallery from '#lib/components/Cite/CiteGallery.svelte';
+	import SeminarDashboard from '#lib/components/SeminarDashboard/SeminarDashboard.svelte';
 	let { data }: PageProps = $props();
 </script>
-
-<svelte:head>
-	<title>Workshops</title>
-</svelte:head>
 
 <section>
 	<div class="container flex flex-col">
 		<div class="flex w-full lg:w-1/2">
 			<DefaultCard>
-				<h2 class="ti_headline_blue_bold">Workshops</h2>
+				<h1 class="ti_headline_blue_bold">Workshops</h1>
 				<h3 class="ti_headline_blue_light mb-4">Für Multiplikatoren/innen und Interessierte</h3>
 				<p class="py-4">
 					für Multiplikatoren/innen und Interessierte. Sie können unabhängig von einer Teilnahme an

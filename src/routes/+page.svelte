@@ -1,18 +1,14 @@
 <script lang="ts">
 	import type { PageProps } from './$types';
-	import { asset, base } from '$app/paths';
-	import DefaultCard from '$lib/components/DefaultCard/DefaultCard.svelte';
+	import { asset, resolve } from '$app/paths';
+	import DefaultCard from '#lib/components/DefaultCard/DefaultCard.svelte';
 	let { data }: PageProps = $props();
 
-	const motivAusbildungen = asset('/images/startpage/ausbildungen26.jpg');
-	const motivAusbildungenWebp = asset('/images/startpage/ausbildungen26.webp');
-	const motivWorkshops = asset('/images/startpage/workshops26.jpg');
-	const motivWorkshopsWebp = asset('/images/startpage/workshops26.webp');
+	const motivAusbildungen = asset('images/startpage/ausbildungen26.jpg');
+	const motivAusbildungenWebp = asset('images/startpage/ausbildungen26.webp');
+	const motivWorkshops = asset('images/startpage/workshops26.jpg');
+	const motivWorkshopsWebp = asset('images/startpage/workshops26.webp');
 </script>
-
-<svelte:head>
-	<title>Start | Tanzimpulse</title>
-</svelte:head>
 
 <section class="relative grid grid-cols-1 gap-12 pb-12 lg:grid-cols-2">
 	<div class="cardWrap grow">
@@ -36,7 +32,7 @@
 				</p>
 				<p class="py-10 text-center">
 					<a
-						href="{base}/ausbildungen"
+						href={resolve('/ausbildungen')}
 						aria-label="Mehr"
 						class="hover:bg-ti_blue_accent hover:text-ti_blue_mat w-full rounded-full border-2 border-white px-8 py-4 text-sm font-extrabold tracking-widest text-white uppercase shadow-lg transition duration-300 ease-in-out outline-none focus:ring-0 focus:outline-none"
 						>Alle Ausbildungen</a
@@ -67,7 +63,7 @@
 				</p>
 				<p class="py-10 text-center">
 					<a
-						href="{base}/workshops"
+						href={resolve('/workshops')}
 						aria-label="Mehr"
 						class="hover:bg-ti_cyan_accent hover:text-ti_cyan_mat-dark w-full rounded-full border-2 border-white px-8 py-4 text-sm font-extrabold tracking-widest text-white uppercase shadow-lg transition duration-300 ease-in-out outline-none focus:ring-0 focus:outline-none"
 						>Alle Workshops</a

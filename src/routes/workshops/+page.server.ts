@@ -1,7 +1,7 @@
 import type { PageServerLoad } from './$types';
-import { addTransientSelected } from '$lib/helpers';
-import { api } from '$lib/graphql/api';
-import { SEMINARE } from '$lib/graphql/queries';
+import { addTransientSelected } from '#lib/helpers';
+import { api } from '#lib/graphql/api';
+import { SEMINARE } from '#lib/graphql/queries';
 export const prerender = false;
 
 const seminarFormat = 'workshop';
@@ -16,5 +16,13 @@ export const load: PageServerLoad = async ({ url }) => {
 		s.kategorien = s.kategorien.map(addTransientSelected(selectedKategorieIds));
 	});
 
-	return { seminare };
+	return {
+		seminare,
+		seo: {
+			title: 'Workshops & Fortbildungen in Tanzpädagogik | Tanzimpulse',
+			description:
+				'Neue Impulse für deine tanzpädagogische Praxis: Workshops und Fortbildungen für die Arbeit mit Kindern, Jugendlichen und Erwachsenen. Jetzt Termine entdecken.',
+			image: '/images/startpage/workshops.jpg'
+		}
+	};
 };

@@ -36,3 +36,24 @@ npm run build
 You can preview the production build with `npm run preview`.
 
 > To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+
+## SEO
+
+Each page returns its title and description as `seo` from its own load function
+(`+page.ts` or `+page.server.ts`); seminar pages derive them from the CMS. The root layout
+renders them as HTML metadata, including canonical URLs and social previews. The public site
+URL and default preview image live in `src/lib/seo.ts`. Seminar URLs use `/workshop/<slug>` or `/ausbildung/<slug>`; other prefixes
+redirect permanently to the matching URL.
+
+The sitemap includes static pages and seminars that have not ended. Its seminar modification
+dates come from the CMS; static pages omit `lastmod` when no reliable date is available.
+
+`npm run build` runs `npm run check` and `npm test` first, so a page without `seo` metadata
+fails the build. Run `npm run lint` separately.
+
+## Dependency updates
+
+`ncu` respects installed peer dependencies through `.ncurc.cjs`. TypeScript major upgrades
+require compatible releases of both `svelte-check` and `typescript-eslint`.
+Node type definitions receive updates within the runtime major configured in `.tool-versions`.
+Nodemailer includes its own TypeScript declarations, so `@types/nodemailer` is not needed.
